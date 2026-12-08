@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bom dia com JESUS</title>
 <meta name="claude:search" content="Portal de estudo bíblico e app instalável (PWA) para ler a Bíblia inteira em 365 dias em ordem cronológica. A pessoa vê a leitura do dia com um resumo, abre os capítulos, marca como lido, acompanha o progresso e a sequência de dias e escreve reflexões num diário. Visual de amanhecer, com um sol que nasce conforme a leitura avança. Também chamado de plano de leitura bíblica, devocional diário ou Bíblia em um ano.">
-<meta name="theme-color" content="#ff8a5c">
+<meta name="theme-color" content="#00656b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -30,6 +30,32 @@ h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}h2{font-size:clamp(26px,4vw
 .btn.pri{background:var(--ink);color:var(--bg)}.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style id="redesign-2026">
+:root{--bg:#f7f8f5;--ink:#092d39;--mute:#647981;--line:#dbe9e8;--card:#ffffff;--d1:#e9f6f2;--d2:#f7dfac;--gold:#e5a52a;--coral:#d88b30;--acc:#006b70;--soft:#eef6f4;color-scheme:light}
+:root[data-theme=dark]{--bg:#0b2029;--ink:#f1f8f7;--mute:#b1c7c9;--line:#29434b;--card:#15323b;--d1:#123a43;--d2:#27474a;--acc:#4fc6b9;--soft:#102e37;color-scheme:dark}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg)}
+h1,h2,h3{letter-spacing:-.035em}h2{color:var(--ink)}
+.top{background:color-mix(in srgb,var(--card) 92%,transparent);border-bottom:1px solid var(--line);box-shadow:0 6px 24px #082b3210}
+.top .wrap{max-width:1240px}.brand{color:var(--ink);letter-spacing:-.03em}.brand img{width:46px;height:46px;border-radius:14px}
+.nav a{color:var(--ink)}.nav a:hover,.nav a:focus-visible{background:var(--soft);color:var(--acc)}
+.band{padding-top:clamp(38px,5vw,72px);padding-bottom:clamp(38px,5vw,72px)}.wrap{max-width:1180px}
+.hero{background:radial-gradient(circle at 84% 10%,#ffda82a6,transparent 38%),linear-gradient(125deg,var(--d1),var(--d2));position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 100%,#ffffff55,transparent 45%);pointer-events:none}
+.hero .wrap{position:relative}.greet{color:var(--acc);font-weight:900}.reading{font-size:clamp(40px,6vw,68px);color:var(--ink);letter-spacing:-.05em}
+.daynum{display:inline-flex;background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:999px;color:var(--acc)}
+.note{color:var(--ink)}.chip{background:#ffffffaa;color:#164650}.chs a{border-color:var(--line);background:var(--card);border-radius:12px;box-shadow:0 4px 12px #0b45400d}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 4px 12px #092d3912;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px #092d3920}
+.btn.pri{background:#00656b;color:white;border-color:#00656b}.btn.done{background:#17836c;border-color:#17836c}
+.fig{border:5px solid #ffffff90;border-radius:30px;box-shadow:0 25px 60px #073e4540}
+.stat,.step,.box,.jent,details.per{border:1px solid var(--line);background:var(--card);box-shadow:0 8px 30px #082d3710;border-radius:22px}
+.stat{padding:24px}.stat b{color:var(--acc)}.bar{background:var(--line)}.bar i u,.pb u{background:linear-gradient(90deg,#0a8d80,#e4aa35)}
+.mom,.aj{background:var(--soft)}.step{padding:26px}.step .n{background:linear-gradient(135deg,#f8d37a,#e7a027);color:#15323b}
+input[type=text],input[type=date],textarea{border-color:var(--line);background:var(--card)}
+.day.cur{background:color-mix(in srgb,var(--gold) 19%,var(--card))}
+footer{background:var(--soft)}
+@media(max-width:760px){.top .wrap{gap:6px}.brand{font-size:16px}.nav{width:100%;justify-content:space-between}.nav a{font-size:12px;padding:9px 8px}.band{padding-left:18px;padding-right:18px}.hero{padding-top:34px}.reading{font-size:42px}.fig{min-height:220px}.stat{padding:16px}}
 </style>
 </head>
 <body>
