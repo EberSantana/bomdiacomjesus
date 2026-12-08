@@ -318,7 +318,8 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hos
 const h=new Date().getHours();$('#greet').firstChild.textContent=(h<12?'Bom dia! ':h<18?'Boa tarde! ':'Boa noite! ');
 /* ---- sincronização com Google Planilhas (Apps Script) ---- */
 const SK='bdcj.sync';
-let SY={url:'',user:'',pend:[],last:0};
+const URL_PADRAO='https://script.google.com/macros/s/AKfycbwWkIZfdRMjYkftjQW6fgXs_gRA7kV-QsUhogiaYsiJIkY547uzvlHh54wm6oTEwkNw/exec';
+let SY={url:URL_PADRAO,user:'',pend:[],last:0};
 try{const j=JSON.parse(localStorage.getItem(SK)||'null');if(j)SY=Object.assign(SY,j)}catch(e){}
 const saveSY=()=>{try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}};
 const on=()=>!!(SY.url&&SY.user);
@@ -356,7 +357,7 @@ $('#sgo').addEventListener('click',async()=>{
   if(!user){$('#smsg').textContent='Digite seu nome.';return}
   SY.url=url;SY.user=user;saveSY();await pull();
 });
-$('#soff').addEventListener('click',()=>{SY={url:'',user:'',pend:[],last:0};saveSY();syncUI();$('#smsg').textContent='Desconectado. O progresso continua salvo neste aparelho.'});
+$('#soff').addEventListener('click',()=>{SY={url:URL_PADRAO,user:'',pend:[],last:0};saveSY();syncUI();$('#smsg').textContent='Desconectado. O progresso continua salvo neste aparelho.'});
 window.addEventListener('online',flush);
 syncUI();
 syncSet();all();

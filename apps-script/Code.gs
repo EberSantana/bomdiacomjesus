@@ -6,10 +6,11 @@
  * Copie o link do app da Web e cole no app (Ajustes > Salvar na planilha).
  */
 const ABA = 'Progresso';
+const PLANILHA_ID = '1T2Rl2JnDFpHRwj6gihXWpPv00N5dg6QhrUWdaIAaN18';
 const CABECALHO = ['Usuário', 'Dia', 'Leitura', 'Lido em', 'Versículo', 'Reflexão', 'Atualizado em'];
 
 function aba_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(PLANILHA_ID);
   let s = ss.getSheetByName(ABA);
   if (!s) { s = ss.insertSheet(ABA); s.appendRow(CABECALHO); s.setFrozenRows(1); }
   return s;
