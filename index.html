@@ -22,6 +22,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="home-v10-1.css">
+<style id="bd-print-export-css">
+.bd-export{margin:18px 0 22px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 3px 14px #12333a0b;max-width:780px}
+.bd-export summary{cursor:pointer;padding:15px 18px;color:var(--acc);font-weight:900;list-style:none;display:flex;align-items:center;gap:10px}
+.bd-export summary::-webkit-details-marker{display:none}.bd-export summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}.bd-export[open] summary::after{content:"−"}
+.bd-export-body{padding:0 18px 18px;display:grid;gap:10px}.bd-export-body p{margin:0;color:var(--mute);font-size:14px}.bd-export-body>label:not(.bd-export-check){font-weight:800}.bd-export-body select{font:inherit;width:100%;max-width:460px;background:var(--card);color:var(--ink);padding:10px;border:1px solid var(--line);border-radius:10px}.bd-export-check{display:flex;gap:9px;align-items:center;cursor:pointer}.bd-export-check input{accent-color:var(--acc);width:18px;height:18px}.bd-export-body button{justify-self:start}.bd-print-document{display:none}
+@media(max-width:600px){.bd-export-body button{width:100%}.bd-export summary{font-size:14px;padding:13px}}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+html:has(body.bd-printing),body.bd-printing{margin:0!important;padding:0!important;background:white!important;color:#182a30!important;min-height:0!important;height:auto!important;overflow:visible!important}
+body.bd-printing> :not(.bd-print-document){display:none!important}
+body.bd-printing>.bd-print-document{display:block!important;width:100%;max-width:none;margin:0;padding:0;color:#182a30;background:white;font:10pt/1.42 Arial,sans-serif;overflow:visible}
+.bd-print-document *{box-sizing:border-box;box-shadow:none!important;text-shadow:none!important}
+.bd-print-header{border-bottom:1.5pt solid #0b5e66;padding:0 0 4mm;margin:0 0 5mm;break-inside:avoid}
+.bd-print-header img{display:block;width:58mm;max-height:20mm;object-fit:contain;object-position:left center;margin-bottom:4mm}
+.bd-print-header h1{font:700 21pt/1.15 Arial,sans-serif;color:#0b5e66;margin:0 0 2mm;letter-spacing:0}
+.bd-print-header p,.bd-print-meta{margin:2mm 0;color:#344a50}.bd-print-meta{font-size:9pt}
+.bd-print-progress{border:1pt solid #c8d4d4;padding:3mm 4mm;margin:0 0 5mm;border-radius:2mm;break-inside:avoid}
+.bd-print-period{font:700 11pt Arial,sans-serif;color:#0b5e66;margin:5mm 0 2mm;break-after:avoid}
+.bd-print-table{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 3mm;font-size:9pt}
+.bd-print-table thead{display:table-header-group}.bd-print-table tr{break-inside:avoid;page-break-inside:avoid}
+.bd-print-table th,.bd-print-table td{padding:2mm;border:0.55pt solid #bfc9cb;text-align:left;vertical-align:top;overflow-wrap:anywhere}.bd-print-table th{color:#0b5e66;font-weight:700}
+.bd-print-table .bd-print-day{width:12mm}.bd-print-table .bd-print-status{width:14mm;text-align:center}.bd-print-table .bd-print-reading{width:49mm}.bd-print-table .bd-print-notes{width:30mm}.bd-print-box{display:inline-block;width:4mm;height:4mm;border:.8pt solid #52696d;text-align:center;line-height:3.4mm;font-size:9pt}
+.bd-print-entry{padding:3mm 0;border-bottom:.6pt solid #c8d4d4;margin:0 0 2mm;break-inside:auto}
+.bd-print-entry h2{font:700 12pt Arial,sans-serif;color:#0b5e66;letter-spacing:0;margin:0 0 2mm;break-after:avoid}
+.bd-print-entry h3{font:700 9pt Arial,sans-serif;color:#344a50;letter-spacing:0;margin:3mm 0 1mm;break-after:avoid}
+.bd-print-entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 2mm;orphans:2;widows:2}
+.bd-print-line{border-bottom:.55pt solid #bfc9cb;height:7mm}.bd-print-table .bd-print-line{height:5mm}
+.bd-print-footer{border-top:1pt solid #c8d4d4;padding-top:3mm;margin-top:6mm;font-size:8.5pt;color:#52696d;break-inside:avoid}
+}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -102,6 +132,7 @@ details.per summary::-webkit-details-marker{display:none}
   <h2>A jornada completa</h2>
   <p class="muted" style="max-width:62ch">Os 365 dias, organizados pelos períodos da história bíblica. Toque num dia para abri-lo lá em cima, ou marque a caixa para registrar a leitura.</p>
   <div class="tools"><input type="text" id="q" placeholder="Buscar livro, personagem ou tema (ex.: Davi, Jonas, Páscoa)" aria-label="Buscar no plano"></div>
+  <details class="bd-export" id="export-journey"><summary><svg class="bd-icon" aria-hidden="true"><use href="#i-download"/></svg> Exportar jornada em PDF ou imprimir</summary><div class="bd-export-body"><p>Prepare seu plano de leitura em formato A4. Na janela de impressão, escolha uma impressora ou a opção Salvar como PDF.</p><label for="export-scope">Leituras a incluir</label><select id="export-scope"><option value="all">Plano completo — 365 dias</option><option value="pending">Somente pendentes</option><option value="done">Somente concluídas</option></select><label class="bd-export-check"><input type="checkbox" id="export-progress" checked> Incluir meu progresso</label><label class="bd-export-check"><input type="checkbox" id="export-summary" checked> Incluir resumo das leituras</label><label class="bd-export-check"><input type="checkbox" id="export-lines"> Incluir espaço para anotações</label><button type="button" class="btn pri" id="print-journey">Gerar PDF / Imprimir jornada</button><p id="export-journey-msg" class="muted tiny" role="status"></p></div></details>
   <div id="pers"></div>
 </div></section>
 
@@ -112,6 +143,7 @@ details.per summary::-webkit-details-marker{display:none}
 <section class="band bd-secondary" id="diario" style="padding-top:0"><div class="wrap">
   <h2>Meu diário</h2>
   <div class="tools"><button class="btn" id="copyj">Copiar meu diário</button><span class="saved" id="copymsg" aria-live="polite"></span></div>
+  <details class="bd-export" id="export-diary"><summary><svg class="bd-icon" aria-hidden="true"><use href="#i-download"/></svg> Exportar diário em PDF ou imprimir</summary><div class="bd-export-body"><p>Crie seu caderno devocional com os versículos e reflexões salvos. As anotações não são enviadas a nenhum serviço para gerar o documento.</p><label for="diary-scope">Conteúdo do diário</label><select id="diary-scope"><option value="saved">Minhas anotações salvas</option><option value="all">Caderno completo — 365 dias (inclui páginas em branco)</option></select><label class="bd-export-check"><input type="checkbox" id="diary-dates" checked> Incluir data do registro, quando disponível</label><label class="bd-export-check"><input type="checkbox" id="diary-lines"> Incluir espaço extra para escrever à mão</label><button type="button" class="btn pri" id="print-diary">Gerar PDF / Imprimir diário</button><p id="export-diary-msg" class="muted tiny" role="status"></p></div></details>
   <div class="jlist" id="jlist"></div>
 </div></section>
 
@@ -292,6 +324,70 @@ $('#sgo').addEventListener('click',async()=>{
 });
 $('#soff').addEventListener('click',()=>{SY={url:'',user:'',pend:[],last:0};saveSY();syncUI();$('#smsg').textContent='Desconectado. O progresso continua salvo neste aparelho.'});
 window.addEventListener('online',flush);
+
+/* Exportação local — impressão nativa do navegador (PDF ou papel). */
+function bdPrintNode(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=String(txt);return el}
+function bdPrintLines(parent,count){for(let i=0;i<count;i++)parent.append(bdPrintNode('div','bd-print-line'))}
+function bdPrintDate(value){if(!value)return '';const d=new Date(value);return Number.isFinite(d.getTime())?d.toLocaleDateString('pt-BR'):''}
+function bdPrintBase(title,subtitle){
+ const root=bdPrintNode('article','bd-print-document');const header=bdPrintNode('header','bd-print-header');
+ const logo=bdPrintNode('img');logo.src=document.querySelector('.bd-brand img').src;logo.alt='Bom dia com JESUS — Alimento para a Alma';
+ header.append(logo,bdPrintNode('h1','',title),bdPrintNode('p','',subtitle),bdPrintNode('p','bd-print-meta','Nome: __________________________________________________'),bdPrintNode('p','bd-print-meta','Gerado em '+new Date().toLocaleDateString('pt-BR')));
+ root.append(header);return root;
+}
+function bdOpenPrint(root,title,msg){
+ const previous=document.querySelector('.bd-print-document');if(previous)previous.remove();
+ const footer=bdPrintNode('footer','bd-print-footer','Bom dia com JESUS • Alimento para a Alma — '+location.origin+location.pathname);
+ root.append(footer);document.body.append(root);document.body.classList.add('bd-printing');
+ const priorTitle=document.title;document.title=title;
+ const cleanup=()=>{document.body.classList.remove('bd-printing');root.remove();document.title=priorTitle;window.removeEventListener('afterprint',cleanup)};
+ window.addEventListener('afterprint',cleanup,{once:true});
+ msg.textContent='Na janela de impressão, escolha Salvar como PDF ou sua impressora.';
+ try{window.print()}catch(e){cleanup();msg.textContent='Não foi possível abrir a impressão. Abra o portal no navegador e tente novamente.'}
+}
+$('#print-journey').addEventListener('click',()=>{
+ const scope=$('#export-scope').value,showProgress=$('#export-progress').checked,showSummary=$('#export-summary').checked,showLines=$('#export-lines').checked;
+ const rows=D.filter(d=>scope==='all'||(scope==='done'?!!S.read[d[0]]:!S.read[d[0]]));
+ const msg=$('#export-journey-msg');if(!rows.length){msg.textContent='Não há leituras nesta seleção.';return}
+ const scopeName={all:'Plano completo — 365 dias',pending:'Leituras pendentes',done:'Leituras concluídas'}[scope];
+ const root=bdPrintBase('Minha jornada bíblica',scopeName+' • '+rows.length+' '+(rows.length===1?'dia':'dias'));
+ root.append(bdPrintNode('p','bd-print-meta','Data de início do plano: '+(S.start?S.start.split('-').reverse().join('/'):'____/____/________')));
+ if(showProgress){const done=D.filter(d=>!!S.read[d[0]]).length;root.append(bdPrintNode('div','bd-print-progress','Progresso geral: '+done+' de 365 dias concluídos ('+(done/365*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%).'))}
+ let period=null,tbody;
+ for(const d of rows){
+  if(d[3]!==period){period=d[3];root.append(bdPrintNode('h2','bd-print-period',period));
+   const table=bdPrintNode('table','bd-print-table'),thead=bdPrintNode('thead'),tr=bdPrintNode('tr');
+   tr.append(bdPrintNode('th','bd-print-day','Dia'),bdPrintNode('th',showSummary?'bd-print-reading':'','Leitura bíblica'));
+   if(showSummary)tr.append(bdPrintNode('th','','Resumo'));
+   tr.append(bdPrintNode('th','bd-print-status','Lido'));
+   if(showLines)tr.append(bdPrintNode('th','bd-print-notes','Anotações'));
+   thead.append(tr);tbody=bdPrintNode('tbody');table.append(thead,tbody);root.append(table);
+  }
+  const row=bdPrintNode('tr'),status=bdPrintNode('td','bd-print-status'),box=bdPrintNode('span','bd-print-box',showProgress&&S.read[d[0]]?'✓':'');
+  status.append(box);row.append(bdPrintNode('td','',d[0]),bdPrintNode('td','',d[1]));
+  if(showSummary)row.append(bdPrintNode('td','',d[2]));row.append(status);
+  if(showLines){const td=bdPrintNode('td');bdPrintLines(td,2);row.append(td)}tbody.append(row);
+ }
+ bdOpenPrint(root,'Bom-dia-com-JESUS-jornada',msg);
+});
+$('#print-diary').addEventListener('click',()=>{
+ const msg=$('#export-diary-msg'),showDates=$('#diary-dates').checked,showLines=$('#diary-lines').checked,allDays=$('#diary-scope').value==='all';
+ // Snapshot somente para exportação: inclui eventual texto ainda não salvo pelo debounce.
+ const notes={...S.notes};const currentVerse=$('#verse').value.trim(),currentReflection=$('#refl').value.trim();
+ if(currentVerse||currentReflection){notes[cur]={v:currentVerse,r:currentReflection,t:notes[cur]?.t||Date.now()}}else delete notes[cur];
+ const rows=D.filter(d=>allDays||notes[d[0]]?.v||notes[d[0]]?.r);
+ if(!rows.length){msg.textContent='Seu diário ainda está vazio. Escreva uma reflexão ou selecione o caderno completo.';return}
+ const root=bdPrintBase('Meu diário espiritual',allDays?'Caderno devocional — 365 dias':rows.length+' '+(rows.length===1?'registro pessoal':'registros pessoais')+' • Versículos e reflexões');
+ for(const d of rows){const note=notes[d[0]]||{},entry=bdPrintNode('section','bd-print-entry');
+  entry.append(bdPrintNode('h2','','Dia '+d[0]+' · '+d[1]));
+  const date=bdPrintDate(note.t);if(showDates&&date)entry.append(bdPrintNode('p','bd-print-meta','Registro: '+date));
+  entry.append(bdPrintNode('h3','','Versículo'));if(note.v)entry.append(bdPrintNode('p','',note.v));else bdPrintLines(entry,1);
+  entry.append(bdPrintNode('h3','','Reflexão e gratidão'));if(note.r)entry.append(bdPrintNode('p','',note.r));else bdPrintLines(entry,2);
+  if(showLines){entry.append(bdPrintNode('h3','','Minhas anotações'));bdPrintLines(entry,3)}root.append(entry);
+ }
+ bdOpenPrint(root,'Bom-dia-com-JESUS-diario-espiritual',msg);
+});
+
 syncUI();
 syncSet();all();
 if(on()){pull()}
