@@ -52,8 +52,13 @@ body.bd-printing>.bd-print-document{display:block!important;width:100%;max-width
 .bd-print-footer{border-top:1pt solid #c8d4d4;padding-top:3mm;margin-top:6mm;font-size:8.5pt;color:#52696d;break-inside:avoid}
 }
 </style>
+<style id="bd-note-controls">
+.bd-note-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.bd-note-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 11px;font-size:13px;min-height:42px}.bd-note-actions .bd-icon{width:17px;height:17px}.bd-note-actions .bd-note-delete{color:#a63b32;border-color:#c98078}.bd-note-actions .btn:disabled{opacity:.48;cursor:not-allowed}.bd-note-actions .btn:not(:disabled):hover{filter:brightness(.94)}#momento input[readonly],#momento textarea[readonly]{background:var(--soft);cursor:default}#saved{min-height:1.5em;margin-top:10px}.jent .bd-note-actions{padding-top:4px}.jent .bd-note-actions .btn{min-height:38px}.jent .bd-note-delete{background:var(--card)}
+@media(max-width:420px){.bd-note-actions{gap:6px}.bd-note-actions .btn{flex:1;padding:9px 6px}.bd-note-actions .bd-icon{width:15px;height:15px}}
+</style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="bd-note-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="bd-note-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6m4-6v6"/></symbol></svg>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 2.5 21 10v11h-6v-8H9v8H3Z"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-6-1-10 2Zm0 0v15"/></symbol>
@@ -93,7 +98,7 @@ textarea{min-height:120px;resize:vertical}
 </style>
 <section class="band mom bd-secondary" id="momento"><div class="wrap">
   <h2>Momento com Deus</h2>
-  <p class="muted" style="max-width:62ch">Três passos simples para cada manhã. O que você escrever fica salvo neste aparelho, no dia <b id="momday">1</b>.</p>
+  <p class="muted" style="max-width:62ch">Três passos simples para cada manhã. Registre seu versículo e sua reflexão do dia <b id="momday">1</b>. As alterações são salvas automaticamente neste aparelho; use os botões abaixo para salvar, editar ou excluir.</p>
   <div class="steps">
     <div class="step" id="oracao"><div class="n">1</div><h3>Ore antes de ler</h3>
       <p>Uma sugestão para começar:</p>
@@ -108,7 +113,7 @@ textarea{min-height:120px;resize:vertical}
       <ul><li>O que este texto mostra sobre Deus?</li><li>O que mostra sobre as pessoas?</li><li>O que vou levar para o meu dia?</li></ul>
       <label class="f" for="refl">Minha reflexão</label>
       <textarea id="refl" placeholder="Escreva com suas palavras..."></textarea>
-      <div class="saved" id="saved" aria-live="polite"></div>
+      <div class="bd-note-actions" aria-label="Ações da anotação"><button type="button" class="btn pri" id="note-save"><svg class="bd-icon" aria-hidden="true"><use href="#bd-note-check"/></svg> Salvar</button><button type="button" class="btn" id="note-edit"><svg class="bd-icon" aria-hidden="true"><use href="#i-journal"/></svg> Editar</button><button type="button" class="btn bd-note-delete" id="note-delete"><svg class="bd-icon" aria-hidden="true"><use href="#bd-note-trash"/></svg> Excluir</button></div><div class="saved" id="saved" role="status" aria-live="polite"></div>
     </div>
   </div>
 </div></section>
@@ -144,7 +149,7 @@ details.per summary::-webkit-details-marker{display:none}
   <h2>Meu diário</h2>
   <div class="tools"><button class="btn" id="copyj">Copiar meu diário</button><span class="saved" id="copymsg" aria-live="polite"></span></div>
   <details class="bd-export" id="export-diary"><summary><svg class="bd-icon" aria-hidden="true"><use href="#i-download"/></svg> Exportar diário em PDF ou imprimir</summary><div class="bd-export-body"><p>Crie seu caderno devocional com os versículos e reflexões salvos. As anotações não são enviadas a nenhum serviço para gerar o documento.</p><label for="diary-scope">Conteúdo do diário</label><select id="diary-scope"><option value="saved">Minhas anotações salvas</option><option value="all">Caderno completo — 365 dias (inclui páginas em branco)</option></select><label class="bd-export-check"><input type="checkbox" id="diary-dates" checked> Incluir data do registro, quando disponível</label><label class="bd-export-check"><input type="checkbox" id="diary-lines"> Incluir espaço extra para escrever à mão</label><button type="button" class="btn pri" id="print-diary">Gerar PDF / Imprimir diário</button><p id="export-diary-msg" class="muted tiny" role="status"></p></div></details>
-  <div class="jlist" id="jlist"></div>
+  <p class="saved" id="journal-status" role="status"></p><div class="jlist" id="jlist"></div>
 </div></section>
 
 <style>
@@ -204,9 +209,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const KEY='bdcj.v1';
-let S={read:{},notes:{},mode:'ritmo',start:ymd(new Date())};
+let S={read:{},notes:{},deletedNotes:{},mode:'ritmo',start:ymd(new Date())};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
 const PER=[];D.forEach(d=>{let p=PER.find(x=>x.n===d[3]);if(!p){p={n:d[3],days:[]};PER.push(p)}p.days.push(d[0])});
 const totalCh=D.reduce((a,d)=>a+d[4].length,0);
 const parseLocal=s=>{const [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
@@ -214,7 +219,7 @@ function todayDay(){
   if(S.mode==='cal'){const t=new Date();t.setHours(0,0,0,0);const n=Math.round((t-parseLocal(S.start))/864e5)+1;return Math.min(365,Math.max(1,n))}
   for(const d of D)if(!S.read[d[0]])return d[0];return 365;
 }
-let cur=todayDay();
+let cur=todayDay(),noteEditDay=null;
 
 function streak(){
   const dates=new Set(Object.values(S.read).map(t=>ymd(new Date(t))));
@@ -238,7 +243,7 @@ function renderToday(){
   $('#chs').innerHTML=d[4].map(c=>{const [l,code]=c.split('|');return `<a href="https://www.bible.com/pt/bible/129/${esc(code)}.NVI" target="_blank" rel="noopener">${esc(l)}</a>`}).join('');
   const m=$('#mark');m.textContent=isRead?'✓ Lido':'Marcar como lido';m.classList.toggle('done',isRead);m.classList.toggle('pri',!isRead);
   $('#prev').disabled=cur<=1;$('#next').disabled=cur>=365;
-  $('#momday').textContent=cur;const n=S.notes[cur]||{};$('#verse').value=n.v||'';$('#refl').value=n.r||'';$('#saved').textContent='';
+  $('#momday').textContent=cur;const n=S.notes[cur]||{};$('#verse').value=n.v||'';$('#refl').value=n.r||'';if(noteEditDay!==cur)noteEditDay=null;noteControls();
 }
 function renderStats(){
   const done=Object.keys(S.read).map(Number),chs=done.reduce((a,n)=>a+D[n-1][4].length,0),[st,best]=streak();
@@ -254,8 +259,8 @@ function renderJourney(){
   $('#pers').innerHTML=html||'<p class="empty">Nada encontrado. Tente outro nome, como "Moisés" ou "Salmos".</p>';
 }
 function renderJournal(){
-  const ks=Object.keys(S.notes).map(Number).filter(n=>S.notes[n].v||S.notes[n].r).sort((a,b)=>b-a);
-  $('#jlist').innerHTML=ks.length?ks.map(n=>{const x=S.notes[n];return `<div class="jent"><h3>Dia ${n} · ${esc(D[n-1][1])}</h3>${x.v?`<div class="v">${esc(x.v)}</div>`:''}${x.r?`<p>${esc(x.r)}</p>`:''}</div>`}).join(''):'<p class="empty">Suas reflexões vão aparecer aqui. Comece escrevendo no "Momento com Deus".</p>';
+  const ks=Object.keys(S.notes).map(Number).filter(n=>D[n-1]&&(S.notes[n].v||S.notes[n].r)).sort((a,b)=>b-a);
+  $('#jlist').innerHTML=ks.length?ks.map(n=>{const x=S.notes[n];return `<div class="jent"><h3>Dia ${n} · ${esc(D[n-1][1])}</h3>${x.v?`<div class="v">${esc(x.v)}</div>`:''}${x.r?`<p>${esc(x.r)}</p>`:''}<div class="bd-note-actions"><button type="button" class="btn" data-note-edit="${n}"><svg class="bd-icon" aria-hidden="true"><use href="#i-journal"/></svg> Editar</button><button type="button" class="btn bd-note-delete" data-note-delete="${n}"><svg class="bd-icon" aria-hidden="true"><use href="#bd-note-trash"/></svg> Excluir</button></div></div>`}).join(''):'<p class="empty">Suas reflexões vão aparecer aqui. Comece escrevendo no "Momento com Deus".</p>';
 }
 const all=()=>{renderToday();renderStats();renderJourney();renderJournal();drawSun()};
 
@@ -266,15 +271,50 @@ $('#next').addEventListener('click',()=>{if(cur<365){cur++;all()}});
 $('#pers').addEventListener('change',e=>{const n=+e.target.dataset.n;if(n)toggle(n,e.target.checked)});
 $('#pers').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){cur=+b.dataset.go;all();$('#hoje').scrollIntoView()}});
 $('#q').addEventListener('input',renderJourney);
-let tmr;const saveNote=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const v=$('#verse').value.trim(),r=$('#refl').value.trim();if(v||r)S.notes[cur]={v,r,t:(S.notes[cur]&&S.notes[cur].t)||Date.now()};else delete S.notes[cur];save();queue([cur]);renderJournal();$('#saved').textContent='Salvo ✓'},500)};
-$('#verse').addEventListener('input',saveNote);$('#refl').addEventListener('input',saveNote);
+function hasNote(n){return !!(S.notes[n]?.v||S.notes[n]?.r)}
+function noteControls(message){
+ const exists=hasNote(cur),editing=noteEditDay===cur||!exists;
+ $('#verse').readOnly=!editing;$('#refl').readOnly=!editing;
+ $('#note-save').disabled=!editing;
+ $('#note-edit').disabled=!exists||editing;
+ $('#note-delete').disabled=!exists;
+ $('#saved').textContent=message!==undefined?message:exists?(editing?'Editando a anotação.':'Anotação salva. Clique em Editar para alterar.'):'Escreva seu versículo ou reflexão.';
+}
+function persistNote(explicit=false){
+ const v=$('#verse').value.trim(),r=$('#refl').value.trim();
+ if(!v&&!r){noteControls(hasNote(cur)?'Para apagar todo o registro, use Excluir.':'Escreva um versículo ou uma reflexão antes de salvar.');return false}
+ const previous=S.notes[cur],deleted=(S.deletedNotes||{})[cur];S.notes[cur]={v,r,t:previous?.t||Date.now()};
+ if(S.deletedNotes)delete S.deletedNotes[cur];
+ if(!save()){if(previous)S.notes[cur]=previous;else delete S.notes[cur];if(deleted)(S.deletedNotes??={})[cur]=deleted;noteControls('Não foi possível salvar neste aparelho. Copie seu texto antes de sair.');return false}
+ queue([cur]);renderJournal();if(explicit)noteEditDay=null;else noteEditDay=cur;
+ noteControls(explicit?'Salvo com sucesso ✓':'Salvo automaticamente ✓');return true;
+}
+function editNote(n){
+ if(!D[n-1]||!hasNote(n))return;cur=n;noteEditDay=n;all();location.hash='momento';$('#verse').focus();
+ noteControls('Editando a anotação do dia '+n+'.');
+}
+function deleteNote(n){
+ if(!D[n-1]||!hasNote(n))return;
+ if(!window.confirm('Excluir o versículo e a reflexão do dia '+n+'? Esta ação não apaga o progresso da leitura.'))return;
+ const previous=S.notes[n],prior=(S.deletedNotes||{})[n];delete S.notes[n];(S.deletedNotes??={})[n]=Date.now();
+ if(!save()){S.notes[n]=previous;if(prior)S.deletedNotes[n]=prior;else delete S.deletedNotes[n];$('#saved').textContent='Não foi possível excluir neste aparelho.';return}
+ queue([n]);renderJournal();
+ if(n===cur){noteEditDay=null;$('#verse').value='';$('#refl').value='';noteControls('Anotação excluída.')}
+ $('#journal-status').textContent='Anotação do dia '+n+' excluída.';
+}
+$('#verse').addEventListener('input',()=>persistNote());$('#refl').addEventListener('input',()=>persistNote());
+$('#note-save').addEventListener('click',()=>persistNote(true));
+$('#note-edit').addEventListener('click',()=>editNote(cur));
+$('#note-delete').addEventListener('click',()=>deleteNote(cur));
+$('#jlist').addEventListener('click',e=>{const edit=e.target.closest('[data-note-edit]'),del=e.target.closest('[data-note-delete]');if(edit)editNote(+edit.dataset.noteEdit);else if(del)deleteNote(+del.dataset.noteDelete)});
+
 async function copy(txt,el){try{await navigator.clipboard.writeText(txt);el.textContent='Copiado ✓'}catch(e){el.textContent='Não foi possível copiar aqui. Selecione o texto e copie manualmente.'}}
 $('#copyj').addEventListener('click',()=>{const ks=Object.keys(S.notes).map(Number).sort((a,b)=>a-b);copy(ks.map(n=>`Dia ${n} — ${D[n-1][1]}\n${S.notes[n].v?'Versículo: '+S.notes[n].v+'\n':''}${S.notes[n].r||''}`).join('\n\n')||'Diário vazio',$('#copymsg'))});
 $('#bk').addEventListener('click',()=>{const t=JSON.stringify(S);$('#bktxt').value=t;copy(t,$('#bkmsg'))});
-$('#rs').addEventListener('click',()=>{try{const j=JSON.parse($('#bktxt').value);if(!j||typeof j.read!=='object')throw 0;S=Object.assign({read:{},notes:{},mode:'ritmo',start:ymd(new Date())},j);save();queueAll();cur=todayDay();syncSet();all();$('#bkmsg').textContent='Progresso restaurado ✓'}catch(e){$('#bkmsg').textContent='Código inválido. Confira se colou tudo.'}});
+$('#rs').addEventListener('click',()=>{try{const j=JSON.parse($('#bktxt').value);if(!j||typeof j.read!=='object')throw 0;S=Object.assign({read:{},notes:{},deletedNotes:{},mode:'ritmo',start:ymd(new Date())},j);noteEditDay=null;save();queueAll();cur=todayDay();syncSet();all();$('#bkmsg').textContent='Progresso restaurado ✓'}catch(e){$('#bkmsg').textContent='Código inválido. Confira se colou tudo.'}});
 $('#reset').addEventListener('click',()=>{$('#conf').style.display='block'});
 $('#no').addEventListener('click',()=>{$('#conf').style.display='none'});
-$('#yes').addEventListener('click',()=>{const ds=[...new Set([...Object.keys(S.read),...Object.keys(S.notes)])].map(Number);S.read={};S.notes={};save();queue(ds);cur=todayDay();$('#conf').style.display='none';all()});
+$('#yes').addEventListener('click',()=>{const ds=[...new Set([...Object.keys(S.read),...Object.keys(S.notes)])].map(Number);for(const n of Object.keys(S.notes))(S.deletedNotes??={})[n]=Date.now();S.read={};S.notes={};noteEditDay=null;save();queue(ds);cur=todayDay();$('#conf').style.display='none';all()});
 function syncSet(){document.querySelectorAll('input[name=mode]').forEach(r=>r.checked=r.value===S.mode);$('#start').value=S.start}
 document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{S.mode=r.value;save();cur=todayDay();all()}));
 $('#start').addEventListener('change',e=>{if(e.target.value){S.start=e.target.value;save();cur=todayDay();all()}});
@@ -290,14 +330,14 @@ const saveSY=()=>{try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}};
 const on=()=>!!(SY.url&&SY.user);
 function status(t){$('#smsg').textContent=t;$('#sline').textContent=on()?t:''}
 function item(n){const x=S.notes[n]||{};return {day:n,reading:D[n-1][1],read:S.read[n]||null,v:x.v||'',r:x.r||''}}
-function queueAll(){queue([...new Set([...Object.keys(S.read),...Object.keys(S.notes)])].map(Number))}
+function queueAll(){queue([...new Set([...Object.keys(S.read),...Object.keys(S.notes),...Object.keys(S.deletedNotes||{})])].map(Number))}
 let ft;function queue(ds){if(!on()||!ds.length)return;SY.pend=[...new Set([...SY.pend,...ds])];saveSY();status('Aguardando envio para a planilha...');clearTimeout(ft);ft=setTimeout(flush,1200)}
 let busy=false;
 async function flush(){
-  if(!on()||busy||!SY.pend.length)return;busy=true;const ds=SY.pend.slice(0,365);
+  if(!on()||busy||!SY.pend.length)return;busy=true;const ds=SY.pend.slice(0,365),sent=ds.map(item);
   try{
-    await fetch(SY.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({user:SY.user,items:ds.map(item)})});
-    SY.pend=SY.pend.filter(n=>!ds.includes(n));SY.last=Date.now();saveSY();
+    await fetch(SY.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({user:SY.user,items:sent})});
+    SY.pend=SY.pend.filter(n=>!ds.includes(n)||JSON.stringify(item(n))!==JSON.stringify(sent[ds.indexOf(n)]));SY.last=Date.now();saveSY();
     status('☁ Salvo na planilha às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
   }catch(e){status('Sem conexão: será enviado quando a internet voltar.')}
   busy=false;if(SY.pend.length)setTimeout(flush,2000);
@@ -309,7 +349,7 @@ async function pull(){
     const j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');
     let novos=0;
     for(const [k,t] of Object.entries(j.read||{})){if(!S.read[k]){S.read[k]=t;novos++}}
-    for(const [k,x] of Object.entries(j.notes||{})){const l=S.notes[k];if(!l||(!l.v&&!l.r)){S.notes[k]={v:x.v,r:x.r,t:Date.now()};novos++}}
+    for(const [k,x] of Object.entries(j.notes||{})){const l=S.notes[k];if((S.deletedNotes||{})[k])continue;if((x.v||x.r)&&(!l||(!l.v&&!l.r))){S.notes[k]={v:x.v,r:x.r,t:Date.now()};novos++}}
     save();cur=todayDay();all();queueAll();
     status(novos?`☁ ${novos} registro(s) trazidos da planilha.`:'☁ Conectado à planilha.');
     return true;
