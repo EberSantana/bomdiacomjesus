@@ -1,5 +1,5 @@
 // Bom dia com JESUS — service worker (funciona offline depois da primeira visita)
-const CACHE = 'bdcj-v1';
+const CACHE = 'bdcj-v2';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {

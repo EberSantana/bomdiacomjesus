@@ -77,7 +77,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
       <button class="btn pri" id="mark">Marcar como lido</button>
       <div class="pager"><button class="btn" id="prev" aria-label="Dia anterior">‹ Anterior</button><button class="btn" id="next" aria-label="Próximo dia">Próximo ›</button></div>
     </div>
-    <p class="tiny muted" style="margin-top:14px">Os capítulos abrem na Bíblia NVI do site/app bible.com. Leva cerca de 15 minutos.</p>
+    <p class="tiny muted" id="sline" style="margin:12px 0 0;font-weight:800"></p>
+    <p class="tiny muted" style="margin-top:6px">Os capítulos abrem na Bíblia NVI do site/app bible.com. Leva cerca de 15 minutos.</p>
   </div>
   <div class="fig" id="sunfig"><svg id="sun" role="img" aria-label="Sol nascendo conforme o progresso da leitura"></svg><div class="figcap" id="figcap"></div></div>
 </div></section>
@@ -187,6 +188,13 @@ details.per summary::-webkit-details-marker{display:none}
       <p><b>iPhone (Safari):</b></p><ol class="ol"><li>Toque no botão Compartilhar.</li><li>Escolha "Adicionar à Tela de Início".</li></ol>
       <p class="tiny muted">Depois de instalado, o app abre como um aplicativo e funciona até sem internet (os capítulos precisam de internet).</p>
     </div>
+    <div class="box" id="nuvem"><h3>Salvar na planilha do Google</h3>
+      <p class="muted">Guarda seu progresso e seu diário numa planilha. Assim você continua de qualquer celular ou computador, usando o mesmo nome.</p>
+      <label class="f" for="surl">Link do app da Web (Apps Script)</label><input type="text" id="surl" placeholder="https://script.google.com/macros/s/.../exec" inputmode="url" autocomplete="off">
+      <label class="f" for="suser">Seu nome</label><input type="text" id="suser" placeholder="Ex.: Eber" autocomplete="name">
+      <div class="tools" style="margin:12px 0 0"><button class="btn pri" id="sgo">Conectar e sincronizar</button><button class="btn" id="soff">Desconectar</button></div>
+      <div class="saved" id="smsg" aria-live="polite"></div>
+    </div>
     <div class="box"><h3>Cópia de segurança</h3>
       <p class="muted">Seu progresso fica só neste aparelho. Copie o código para guardar ou levar para outro aparelho.</p>
       <div class="tools" style="margin:8px 0"><button class="btn" id="bk">Copiar código</button><button class="btn" id="rs">Restaurar</button></div>
@@ -285,22 +293,22 @@ function renderJournal(){
 }
 const all=()=>{renderToday();renderStats();renderJourney();renderJournal();drawSun()};
 
-function toggle(n,on){if(on)S.read[n]=Date.now();else delete S.read[n];save();all()}
+function toggle(n,on){if(on)S.read[n]=Date.now();else delete S.read[n];save();queue([n]);all()}
 $('#mark').addEventListener('click',()=>toggle(cur,!S.read[cur]));
 $('#prev').addEventListener('click',()=>{if(cur>1){cur--;all()}});
 $('#next').addEventListener('click',()=>{if(cur<365){cur++;all()}});
 $('#pers').addEventListener('change',e=>{const n=+e.target.dataset.n;if(n)toggle(n,e.target.checked)});
 $('#pers').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){cur=+b.dataset.go;all();$('#hoje').scrollIntoView()}});
 $('#q').addEventListener('input',renderJourney);
-let tmr;const saveNote=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const v=$('#verse').value.trim(),r=$('#refl').value.trim();if(v||r)S.notes[cur]={v,r,t:(S.notes[cur]&&S.notes[cur].t)||Date.now()};else delete S.notes[cur];save();renderJournal();$('#saved').textContent='Salvo ✓'},500)};
+let tmr;const saveNote=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const v=$('#verse').value.trim(),r=$('#refl').value.trim();if(v||r)S.notes[cur]={v,r,t:(S.notes[cur]&&S.notes[cur].t)||Date.now()};else delete S.notes[cur];save();queue([cur]);renderJournal();$('#saved').textContent='Salvo ✓'},500)};
 $('#verse').addEventListener('input',saveNote);$('#refl').addEventListener('input',saveNote);
 async function copy(txt,el){try{await navigator.clipboard.writeText(txt);el.textContent='Copiado ✓'}catch(e){el.textContent='Não foi possível copiar aqui. Selecione o texto e copie manualmente.'}}
 $('#copyj').addEventListener('click',()=>{const ks=Object.keys(S.notes).map(Number).sort((a,b)=>a-b);copy(ks.map(n=>`Dia ${n} — ${D[n-1][1]}\n${S.notes[n].v?'Versículo: '+S.notes[n].v+'\n':''}${S.notes[n].r||''}`).join('\n\n')||'Diário vazio',$('#copymsg'))});
 $('#bk').addEventListener('click',()=>{const t=JSON.stringify(S);$('#bktxt').value=t;copy(t,$('#bkmsg'))});
-$('#rs').addEventListener('click',()=>{try{const j=JSON.parse($('#bktxt').value);if(!j||typeof j.read!=='object')throw 0;S=Object.assign({read:{},notes:{},mode:'ritmo',start:ymd(new Date())},j);save();cur=todayDay();syncSet();all();$('#bkmsg').textContent='Progresso restaurado ✓'}catch(e){$('#bkmsg').textContent='Código inválido. Confira se colou tudo.'}});
+$('#rs').addEventListener('click',()=>{try{const j=JSON.parse($('#bktxt').value);if(!j||typeof j.read!=='object')throw 0;S=Object.assign({read:{},notes:{},mode:'ritmo',start:ymd(new Date())},j);save();queueAll();cur=todayDay();syncSet();all();$('#bkmsg').textContent='Progresso restaurado ✓'}catch(e){$('#bkmsg').textContent='Código inválido. Confira se colou tudo.'}});
 $('#reset').addEventListener('click',()=>{$('#conf').style.display='block'});
 $('#no').addEventListener('click',()=>{$('#conf').style.display='none'});
-$('#yes').addEventListener('click',()=>{S.read={};S.notes={};save();cur=todayDay();$('#conf').style.display='none';all()});
+$('#yes').addEventListener('click',()=>{const ds=[...new Set([...Object.keys(S.read),...Object.keys(S.notes)])].map(Number);S.read={};S.notes={};save();queue(ds);cur=todayDay();$('#conf').style.display='none';all()});
 function syncSet(){document.querySelectorAll('input[name=mode]').forEach(r=>r.checked=r.value===S.mode);$('#start').value=S.start}
 document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{S.mode=r.value;save();cur=todayDay();all()}));
 $('#start').addEventListener('change',e=>{if(e.target.value){S.start=e.target.value;save();cur=todayDay();all()}});
@@ -308,7 +316,51 @@ let dp;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e
 $('#install').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('#install').hidden=true});
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claudeusercontent.com'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 const h=new Date().getHours();$('#greet').firstChild.textContent=(h<12?'Bom dia! ':h<18?'Boa tarde! ':'Boa noite! ');
+/* ---- sincronização com Google Planilhas (Apps Script) ---- */
+const SK='bdcj.sync';
+let SY={url:'',user:'',pend:[],last:0};
+try{const j=JSON.parse(localStorage.getItem(SK)||'null');if(j)SY=Object.assign(SY,j)}catch(e){}
+const saveSY=()=>{try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}};
+const on=()=>!!(SY.url&&SY.user);
+function status(t){$('#smsg').textContent=t;$('#sline').textContent=on()?t:''}
+function item(n){const x=S.notes[n]||{};return {day:n,reading:D[n-1][1],read:S.read[n]||null,v:x.v||'',r:x.r||''}}
+function queueAll(){queue([...new Set([...Object.keys(S.read),...Object.keys(S.notes)])].map(Number))}
+let ft;function queue(ds){if(!on()||!ds.length)return;SY.pend=[...new Set([...SY.pend,...ds])];saveSY();status('Aguardando envio para a planilha...');clearTimeout(ft);ft=setTimeout(flush,1200)}
+let busy=false;
+async function flush(){
+  if(!on()||busy||!SY.pend.length)return;busy=true;const ds=SY.pend.slice(0,365);
+  try{
+    await fetch(SY.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({user:SY.user,items:ds.map(item)})});
+    SY.pend=SY.pend.filter(n=>!ds.includes(n));SY.last=Date.now();saveSY();
+    status('☁ Salvo na planilha às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){status('Sem conexão: será enviado quando a internet voltar.')}
+  busy=false;if(SY.pend.length)setTimeout(flush,2000);
+}
+async function pull(){
+  if(!on())return;status('Buscando seu progresso na planilha...');
+  try{
+    const r=await fetch(SY.url+(SY.url.includes('?')?'&':'?')+'user='+encodeURIComponent(SY.user));
+    const j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');
+    let novos=0;
+    for(const [k,t] of Object.entries(j.read||{})){if(!S.read[k]){S.read[k]=t;novos++}}
+    for(const [k,x] of Object.entries(j.notes||{})){const l=S.notes[k];if(!l||(!l.v&&!l.r)){S.notes[k]={v:x.v,r:x.r,t:Date.now()};novos++}}
+    save();cur=todayDay();all();queueAll();
+    status(novos?`☁ ${novos} registro(s) trazidos da planilha.`:'☁ Conectado à planilha.');
+    return true;
+  }catch(e){status('Não consegui ler a planilha. Confira o link (deve terminar em /exec) e se o acesso está como "Qualquer pessoa".');return false}
+}
+function syncUI(){$('#surl').value=SY.url;$('#suser').value=SY.user;if(!on())status('')}
+$('#sgo').addEventListener('click',async()=>{
+  const url=$('#surl').value.trim(),user=$('#suser').value.trim();
+  if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){status('Cole o link do app da Web do Apps Script (começa com https://script.google.com/).');$('#smsg').textContent=$('#sline').textContent||'Cole o link do app da Web do Apps Script (começa com https://script.google.com/).';return}
+  if(!user){$('#smsg').textContent='Digite seu nome.';return}
+  SY.url=url;SY.user=user;saveSY();await pull();
+});
+$('#soff').addEventListener('click',()=>{SY={url:'',user:'',pend:[],last:0};saveSY();syncUI();$('#smsg').textContent='Desconectado. O progresso continua salvo neste aparelho.'});
+window.addEventListener('online',flush);
+syncUI();
 syncSet();all();
+if(on()){pull()}
 }
 </script>
 </body>
