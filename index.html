@@ -96,6 +96,25 @@ h1,h2,h3,.brand,.nav{font-family:Montserrat,Nunito,sans-serif}
 #diario{padding-top:45px!important}
 @media(max-width:760px){.top .wrap{gap:5px;min-height:0}.brand img{width:43px;height:43px}.brand{font-size:15px}.nav{width:100%;justify-content:space-around;gap:0}.nav a{font-size:11px;padding:9px 6px}.showcase-hero,.showcase-inner{min-height:220px}.showcase-inner{padding:25px 15px}.showcase-inner blockquote{display:none}.showcase-inner h2{font-size:45px}.showcase-inner p{font-size:20px}.hgrid{grid-template-columns:1fr}.hgrid>div:first-child{padding:23px}.fig{min-height:230px}.band{padding-left:16px;padding-right:16px}}
 </style>
+<style id="fidelity-layout-v4">
+:root{--acc:#0b5e66;--gold:#d4a017;--bg:#fffdf9;--soft:#f8f7f3}
+.top .brand img{width:60px;height:60px}.top .brand{font-size:19px}
+.showcase-hero{min-height:270px}.showcase-inner{min-height:270px}
+.showcase-inner blockquote{display:none}
+.approved-dashboard{background:#f8f7f3;padding:0 18px 34px}.approved-dashboard>.wrap{position:relative;margin-top:-22px;z-index:2;padding:14px 16px 24px;border-radius:25px;background:#fffdf9;box-shadow:0 10px 35px #00344018}
+.approved-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:16px}
+.approved-grid>a{min-height:214px;border-radius:20px;padding:24px;text-decoration:none;color:#092f3a;border:1px solid #e7e4dc;box-shadow:0 4px 16px #00344012;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.approved-reading{background:linear-gradient(90deg,#fffaf0 0%,#fff8e9cc 48%,#ffffff10 100%),url('assets/biblia-aberta.svg') right bottom/55% auto no-repeat,#fff5e6}
+.approved-progress{background:white}.ap-label{font-size:15px;font-weight:900}.approved-grid strong{font-size:clamp(23px,3vw,35px);font-family:Montserrat,sans-serif;line-height:1.2}
+.approved-grid a>span:nth-child(3){font-size:14px;max-width:32ch}.ap-action{background:#005c64;color:#fff;padding:12px 19px;border-radius:999px;font-weight:900;margin-top:auto;box-shadow:0 4px 12px #003d4540}
+.ap-meter{display:block;width:100%;height:10px;border-radius:20px;background:#e3e7e9;margin-top:14px;overflow:hidden}.ap-meter i{display:block;width:0;height:100%;background:#087f7b;border-radius:20px}
+.approved-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.approved-shortcuts a{background:white;border:1px solid #e8e6df;border-radius:16px;padding:17px;display:flex;gap:13px;align-items:center;color:#092f3a;text-decoration:none;box-shadow:0 3px 13px #00344010}
+.approved-shortcuts a>span:nth-child(2){flex:1}.approved-shortcuts b{display:block;font-size:15px}.approved-shortcuts small{display:block;font-size:12px;line-height:1.35}.ap-ico{font-size:30px;color:#d49a17}.ap-ico.green{color:#278568}
+.approved-mobile-nav{display:none}
+.hero{padding-top:35px}.hero .hgrid>div:first-child{background:var(--card)}
+@media(max-width:760px){body{padding-bottom:82px}.top .wrap{justify-content:center}.top .brand{margin:0 auto}.top .nav{display:none}.showcase-hero{display:none}.approved-dashboard{padding:18px 12px 25px;background:#fff}.approved-dashboard>.wrap{margin:0;padding:0;box-shadow:none}.approved-grid{display:flex;flex-direction:column;gap:12px}.approved-grid>a{min-height:0;padding:20px}.approved-reading{min-height:245px!important;background-size:65% auto}.approved-progress{min-height:125px!important}.approved-grid strong{font-size:25px}.approved-shortcuts{grid-template-columns:1fr;gap:8px}.approved-shortcuts a{padding:13px}.approved-shortcuts small{display:none}.approved-mobile-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);z-index:99;background:#004c55;color:#fff;padding:10px 5px max(10px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;box-shadow:0 -4px 25px #002a3350}.approved-mobile-nav a{color:white;text-decoration:none;text-align:center;font-size:24px;line-height:1}.approved-mobile-nav a:first-child{color:#ffd15e}.approved-mobile-nav small{display:block;font:700 10px/1.2 Nunito,sans-serif;margin-top:5px}.hero{padding-top:15px}}
+</style>
 </head>
 <body>
 
@@ -131,6 +150,7 @@ h1,h2,h3,.brand,.nav{font-family:Montserrat,Nunito,sans-serif}
 @media(max-width:760px){.hgrid{grid-template-columns:1fr}.fig{min-height:240px}.pager{margin-left:0}}
 </style>
 <section class="showcase-hero" aria-label="Boas-vindas"><div class="wrap showcase-inner"><div><span class="showcase-kicker">✦ Alimento para a Alma</span><h2>Bom dia!</h2><p>Que a Palavra de Deus<br>fortaleça a sua fé hoje.</p><span class="showcase-rule"></span></div><blockquote>“Lâmpada para os meus pés é a tua palavra e luz para o meu caminho.”<small>Salmo 119:105</small></blockquote></div></section>
+<section class="approved-dashboard" aria-label="Painel de leitura bíblica"><div class="wrap"><div class="approved-grid"><a class="approved-reading" href="#hoje"><span class="ap-label">📖 &nbsp; Sua leitura de hoje</span><strong id="approved-reading-title">Leitura bíblica diária</strong><span>O início da criação, o plano de Deus e a origem da humanidade.</span><span class="ap-action">▶ &nbsp; Começar leitura</span></a><a class="approved-progress" href="#progresso"><span class="ap-label">⌂ &nbsp; Progresso da Jornada</span><strong id="approved-progress-day">Sua jornada de 365 dias</strong><span class="ap-meter"><i id="approved-progress-bar"></i></span><span id="approved-progress-percent">Acompanhe seu progresso</span></a></div><div class="approved-shortcuts"><a href="#momento"><span class="ap-ico">♧</span><span><b>Oração do Dia</b><small>Fale com Deus, entregue seu dia e renove suas forças.</small></span><span>›</span></a><a href="#momento"><span class="ap-ico green">♧</span><span><b>Reflexão</b><small>Um pensamento da Palavra para o seu cotidiano.</small></span><span>›</span></a><a href="#diario"><span class="ap-ico">▤</span><span><b>Meu Diário</b><small>Registre oração, aprendizados e gratidão de hoje.</small></span><span>›</span></a></div></div></section><nav class="approved-mobile-nav" aria-label="Navegação principal no celular"><a href="#hoje">⌂<small>Hoje</small></a><a href="#momento">♧<small>Momento com Deus</small></a><a href="#jornada">▥<small>Jornada</small></a><a href="#diario">▤<small>Diário</small></a></nav>
 <section class="band hero" id="hoje"><div class="wrap hgrid">
   <div>
     <div class="greet" id="greet">Bom dia! <span id="today"></span></div>
@@ -429,5 +449,6 @@ syncSet();all();
 if(on()){pull()}
 }
 </script>
+<script>(function(){function update(){const reading=document.getElementById('reading'),title=document.getElementById('approved-reading-title'),day=document.getElementById('daynum'),d=document.getElementById('approved-progress-day'),stats=document.getElementById('stats');if(reading&&title)title.textContent=reading.textContent;if(day&&d)d.textContent=day.textContent;const st=stats?.textContent||'';const match=st.match(/(\d{1,3})\s*%/);if(match){document.getElementById('approved-progress-percent').textContent=match[0]+' concluído';document.getElementById('approved-progress-bar').style.width=match[1]+'%'}}const obs=new MutationObserver(update);for(const id of ['reading','daynum','stats']){const e=document.getElementById(id);if(e)obs.observe(e,{childList:true,subtree:true,characterData:true})}update()})();</script>
 </body>
 </html>
