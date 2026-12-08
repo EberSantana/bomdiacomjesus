@@ -45,3 +45,24 @@ input[type=radio]{width:22px;height:22px;flex:none}
 .bd-read details[open]>summary::before,.bd-progress details[open]>summary::before{transform:rotate(45deg)}
 input[type=radio]{width:22px!important;height:22px!important}
 }
+
+
+/* V10.5: espaçamento mais compacto entre blocos. */
+.band{padding:34px 22px}
+.bd-secondary h2{margin-top:0}
+.bd-secondary h2+p{margin:8px 0 0}
+.steps{gap:14px;margin-top:14px}
+.step{padding:18px}
+.step .n{margin-bottom:8px}
+.step h3{margin:0 0 6px}
+.step p{margin:0 0 8px}
+.step ul{margin:6px 0 10px}
+#diario{padding-top:0!important}
+@media(max-width:800px){
+.band,.bd-secondary{padding:22px 14px}
+#diario{padding-top:0!important}
+.bd-main{padding-bottom:6px}
+.bd-shortcuts{margin-top:10px}
+.steps{gap:12px;margin-top:12px}
+.step{padding:16px}
+}
