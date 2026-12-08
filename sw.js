@@ -1,12 +1,12 @@
 // Bom dia com JESUS — service worker (funciona offline depois da primeira visita)
-const CACHE = 'bdcj-v3';
+const CACHE = 'bdcj-v6';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest',
-  './icons/brand-icon.svg', './icons/brand-logo.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
+  './assets/amanhecer.svg', './assets/biblia-aberta.svg', './icons/brand-icon.svg', './icons/brand-logo.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bdcj-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
