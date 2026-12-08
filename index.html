@@ -194,7 +194,7 @@ h1,h2,h3,.nav{font-family:Montserrat,Nunito,sans-serif}
     <p class="tiny muted" id="sline" style="margin:12px 0 0;font-weight:800"></p>
     <p class="tiny muted" style="margin-top:6px">Os capítulos abrem na Bíblia NVI do site/app bible.com. Leva cerca de 15 minutos.</p>
   </div>
-  <div class="fig" id="sunfig"><svg id="sun" role="img" aria-label="Sol nascendo conforme o progresso da leitura"></svg><div class="figcap" id="figcap"></div></div>
+  
 </div></section>
 
 <style>
@@ -207,7 +207,7 @@ h1,h2,h3,.nav{font-family:Montserrat,Nunito,sans-serif}
 </style>
 <section class="band" id="progresso"><div class="wrap">
   <h2>Sua caminhada</h2>
-  <div class="stats" id="stats"></div>
+  <div class="journey-meter" id="sunfig"><div class="journey-heading"><span>Progresso da leitura</span><strong id="figcap"></strong></div><svg id="sun" role="img" aria-label="Progresso da jornada" viewBox="0 0 100 8" preserveAspectRatio="none"></svg></div><div class="stats" id="stats"></div>
   <div class="bar" id="bar" aria-label="Progresso por período da história bíblica"></div>
   <div class="barlbl"><span>Criação</span><span>Reis e profetas</span><span>Jesus</span><span>Apocalipse</span></div>
 </div></section>
@@ -358,28 +358,12 @@ function streak(){
 }
 
 function drawSun(){
-  const s=$('#sun'),W=s.clientWidth||400,H=s.clientHeight||320;
-  const done=Object.keys(S.read).length,p=done/365;
-  const sy=H*0.78-p*H*0.55,sx=W*0.52,r=Math.min(W,H)*0.16;
-  const rays=Array.from({length:12},(_,k)=>{const a=k*Math.PI/6;return `<line x1="${sx+Math.cos(a)*r*1.3}" y1="${sy+Math.sin(a)*r*1.3}" x2="${sx+Math.cos(a)*r*(1.75+p*.4)}" y2="${sy+Math.sin(a)*r*(1.75+p*.4)}" stroke="#fff6dc" stroke-width="${Math.max(3,r*.09)}" stroke-linecap="round" opacity="${.35+p*.6}"/>`}).join('');
-  const path=`M ${W*.08} ${H*.97} C ${W*.35} ${H*.86}, ${W*.2} ${H*.76}, ${W*.5} ${H*.74} S ${W*.86} ${H*.66}, ${W*.95} ${H*.62}`;
-  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  s.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p>.5?'#7cc6e8':'#5b3a7a'}"/><stop offset=".55" stop-color="${p>.5?'#ffd98a':'#ff9a76'}"/><stop offset="1" stop-color="#ffcf7a"/></linearGradient>
-  <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient></defs>
-  <rect width="${W}" height="${H}" fill="url(#sky)"/>
-  <circle cx="${sx}" cy="${sy}" r="${r*3}" fill="url(#glow)"/>${rays}
-  <circle cx="${sx}" cy="${sy}" r="${r}" fill="#fff8e3"/>
-  <path d="M0 ${H*.72} Q ${W*.25} ${H*.6} ${W*.55} ${H*.7} T ${W} ${H*.64} V ${H} H 0 Z" fill="#8a4a6e"/>
-  <path d="M0 ${H*.84} Q ${W*.35} ${H*.7} ${W*.7} ${H*.82} T ${W} ${H*.78} V ${H} H 0 Z" fill="#4a2a5c"/>
-  <path d="M0 ${H*.93} Q ${W*.45} ${H*.84} ${W} ${H*.92} V ${H} H 0 Z" fill="#2a1838"/>
-  <path id="trail" d="${path}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>
-  <path id="trailp" d="${path}" fill="none" stroke="#ffd36b" stroke-width="5" stroke-linecap="round"/>`;
-  const tp=s.querySelector('#trailp'),L=tp.getTotalLength();tp.setAttribute('stroke-dasharray',`${L*p} ${L}`);
-  const pt=tp.getPointAtLength(L*p);s.insertAdjacentHTML('beforeend',`<circle cx="${pt.x}" cy="${pt.y}" r="7" fill="#ffd36b" stroke="#2a1838" stroke-width="2"/>`);
-  $('#figcap').textContent=done?`${done} de 365 dias lidos — o sol já está nascendo!`:'Sua jornada começa hoje. Cada leitura faz o sol subir.';
+ const done=Math.min(365,Object.keys(S.read).length),p=done/365;
+ const el=$('#sunfig');if(!el)return;
+ el.style.setProperty('--journey-progress',(p*100)+'%');
+ $('#figcap').textContent=done+' de 365 dias concluídos';
+ const meter=$('#sun');if(meter){meter.setAttribute('aria-label',Math.round(p*100)+'% da jornada concluída');meter.setAttribute('viewBox','0 0 100 8');meter.innerHTML='<rect width="100" height="8" rx="4" fill="#dbe5e5"/><rect width="'+(p*100)+'" height="8" rx="4" fill="#0b5e66"/>';}
 }
-const sunRO=new ResizeObserver(drawSun);sunRO.observe($('#sunfig'));
-
 function renderToday(){
   const d=D[cur-1],isRead=!!S.read[cur];
   $('#today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
@@ -430,7 +414,7 @@ document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('cha
 $('#start').addEventListener('change',e=>{if(e.target.value){S.start=e.target.value;save();cur=todayDay();all()}});
 let dp;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#install').hidden=false});
 $('#install').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('#install').hidden=true});
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claudeusercontent.com'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claudeusercontent.com'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{})}catch(e){}
 const h=new Date().getHours();$('#greet').firstChild.textContent=(h<12?'Bom dia! ':h<18?'Boa tarde! ':'Boa noite! ');
 /* ---- sincronização com Google Planilhas (Apps Script) ---- */
 const SK='bdcj.sync';
@@ -479,5 +463,11 @@ syncSet();all();
 if(on()){pull()}
 }
 </script>
+<style id="final-cleanup-v6">
+.journey-meter{margin:18px 0 12px}.journey-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:10px}.journey-heading strong{color:var(--acc)}.journey-meter svg{display:block;width:100%;height:11px;border-radius:8px}
+.integrated-layout #hoje .hgrid{display:block!important}.integrated-layout #hoje{position:relative;overflow:hidden}.integrated-layout #hoje:after{height:0!important;display:none!important}.integrated-layout #hoje .hgrid>div:first-child{position:relative;z-index:1}.integrated-layout #hoje{background:linear-gradient(90deg,var(--d1) 15%,color-mix(in srgb,var(--d1) 95%,transparent) 45%,transparent 100%),url('assets/biblia-aberta.svg') right bottom/48% auto no-repeat,var(--d1)}
+.integrated-layout #hoje .note{max-width:35ch}.integrated-layout #progresso .stat{box-shadow:none}.top{background:var(--card)!important}
+@media(max-width:760px){.integrated-layout #hoje{background-size:auto,58% auto,auto}.journey-heading{font-size:12px}.integrated-layout #hoje .note{max-width:30ch}}
+</style>
 </body>
 </html>
