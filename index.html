@@ -80,6 +80,7 @@ body.bd-printing>.bd-print-document{display:block!important;width:100%;max-width
 <main class="bd-main" id="hoje"><div id="nudge" class="nudge" hidden role="status"></div><div class="bd-panel">
 <section class="bd-read"><div class="bd-label"><svg class="bd-icon"><use href="#i-book"/></svg>Sua leitura de hoje</div><h2 id="reading">Gênesis 1 – 3</h2><p id="note">O início da criação, o plano de Deus e a origem da humanidade.</p><button type="button" class="bd-start" id="start-reading"><svg class="bd-icon play" aria-hidden="true"><use href="#i-play"/></svg>Começar leitura</button><details id="read-details"><summary>Capítulos e opções de leitura</summary><div id="greet" hidden>Bom dia! <span id="today"></span></div><span id="period"></span><div class="chs" id="chs"></div><div class="acts"><button class="btn pri" id="mark">Marcar como lido</button><div class="pager"><button class="btn" id="prev">‹ Anterior</button><button class="btn" id="next">Próximo ›</button></div></div><p id="sline" class="muted"></p><p class="tiny muted">Os capítulos abrem na Bíblia NVI em bible.com.</p></details></section>
 <section class="bd-progress" id="progresso"><div class="bd-label"><svg class="bd-icon"><use href="#i-progress"/></svg>Progresso da Jornada</div><div class="bd-day"><svg class="bd-icon"><use href="#i-calendar"/></svg><span id="daynum">Dia 1 de 365</span></div><div class="bd-progress-row" id="sunfig"><div class="bd-track" id="sun" role="progressbar" aria-label="Dias concluídos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><strong id="bd-percent">0%</strong></div><span id="figcap">0 de 365 dias concluídos</span><details><summary>Ver detalhes do progresso</summary><div class="stats" id="stats"></div><div class="bar" id="bar"></div></details></section>
+<section class="bd-vdia" id="vdia-card" aria-labelledby="vd-label"><div class="bd-vdia-body"><div class="bd-vdia-label" id="vd-label"><svg class="bd-icon" aria-hidden="true"><use href="#i-book"/></svg>Versículo do dia</div><blockquote class="bd-vdia-text" id="vd-text"></blockquote><p class="bd-vdia-ref" id="vd-ref"></p></div><div class="bd-vdia-actions"><button type="button" class="btn" id="vd-share">Compartilhar</button><button type="button" class="btn" id="vd-copy">Copiar</button><button type="button" class="btn" id="vd-next">Outro versículo</button></div></section>
 <div class="bd-shortcuts"><a href="#oracao"><svg class="bd-icon"><use href="#i-pray"/></svg><span><strong>Oração do Dia</strong><small id="pray-short">Fale com Deus, entregue seu dia e renove suas forças.</small></span><svg class="bd-icon chev"><use href="#i-arrow"/></svg></a><a href="#reflexao"><svg class="bd-icon"><use href="#i-leaf"/></svg><span><strong>Reflexão</strong><small>Um pensamento da Palavra para o seu cotidiano.</small></span><svg class="bd-icon chev"><use href="#i-arrow"/></svg></a><a href="#diario"><svg class="bd-icon"><use href="#i-journal"/></svg><span><strong>Meu Diário</strong><small>Registre oração, aprendizados e gratidão de hoje.</small></span><svg class="bd-icon chev"><use href="#i-arrow"/></svg></a></div></div></main>
 <div class="bd-features"><div class="wrap"><span><svg class="bd-icon"><use href="#i-book"/></svg>Plano de leitura cronológica (365 dias)</span><span><svg class="bd-icon"><use href="#i-chart"/></svg>Progresso salvo no dispositivo</span><span><svg class="bd-icon"><use href="#i-heart"/></svg>Momento com Deus</span><span><svg class="bd-icon"><use href="#i-journal"/></svg>Diário espiritual</span><span><svg class="bd-icon"><use href="#i-download"/></svg>Instalável como App (PWA)</span></div></div>
 <nav class="bd-bottom" aria-label="Navegação no celular"><a href="#hoje" class="is-active" aria-current="location"><svg class="bd-icon"><use href="#i-home"/></svg>Hoje</a><a href="#momento"><svg class="bd-icon"><use href="#i-pray"/></svg>Momento<br>com Deus</a><a href="#jornada"><svg class="bd-icon"><use href="#i-map"/></svg>Jornada</a><a href="#diario"><svg class="bd-icon"><use href="#i-journal"/></svg>Diário</a></nav>
@@ -100,17 +101,17 @@ textarea{min-height:120px;resize:vertical}
   <h2>Momento com Deus</h2>
   <p class="muted" style="max-width:62ch">Três passos simples para cada manhã. Registre seu versículo e sua reflexão do dia <b id="momday">1</b>. As alterações são salvas automaticamente neste aparelho; use os botões abaixo para salvar, editar ou excluir.</p>
   <div class="steps">
-    <div class="step" id="oracao"><div class="n">1</div><h3>Oração da semana</h3>
+    <div class="step" id="oracao"><div class="step-h"><div class="n">1</div><h3>Oração da semana</h3></div>
       <p class="muted" id="pray-theme"></p>
       <p><i id="pray-text">"Senhor, obrigado por mais um dia. Abre meus olhos para entender a tua Palavra e meu coração para obedecer. Em nome de Jesus, amém."</i></p>
       <div class="tools"><button type="button" class="btn" id="share-pray">Compartilhar oração</button></div></div>
-    <div class="step"><div class="n">2</div><h3>Leia com atenção</h3>
+    <div class="step"><div class="step-h"><div class="n">2</div><h3>Leia com atenção</h3></div>
       <p>Leia os capítulos do dia sem pressa. Perceba:</p>
       <ul><li>Quem são os personagens?</li><li>O que Deus faz ou fala?</li><li>Qual versículo chamou sua atenção?</li></ul>
       <label class="f" for="verse">Versículo que marcou hoje</label>
       <input type="text" id="verse" placeholder="Ex.: Gênesis 1:1">
     </div>
-    <div class="step" id="reflexao"><div class="n">3</div><h3>Reflita e anote</h3>
+    <div class="step" id="reflexao"><div class="step-h"><div class="n">3</div><h3>Reflita e anote</h3></div>
       <ul><li>O que este texto mostra sobre Deus?</li><li>O que mostra sobre as pessoas?</li><li>O que vou levar para o meu dia?</li></ul>
       <label class="f" for="refl">Minha reflexão</label>
       <textarea id="refl" placeholder="Escreva com suas palavras..."></textarea>
@@ -148,7 +149,7 @@ details.per summary::-webkit-details-marker{display:none}
 </style>
 <section class="band bd-secondary" id="diario" style="padding-top:0"><div class="wrap">
   <h2>Meu diário</h2>
-  <div class="tools"><button class="btn" id="copyj">Copiar meu diário</button><span class="saved" id="copymsg" aria-live="polite"></span></div>
+  <div class="tools"><button class="btn bd-rowbtn" id="copyj" type="button"><svg class="bd-icon" aria-hidden="true"><use href="#i-journal"/></svg><span>Copiar meu diário</span></button><span class="saved" id="copymsg" aria-live="polite"></span></div>
   <details class="bd-export" id="export-diary"><summary><svg class="bd-icon" aria-hidden="true"><use href="#i-download"/></svg> Exportar diário em PDF ou imprimir</summary><div class="bd-export-body"><p>Crie seu caderno devocional com os versículos e reflexões salvos. As anotações não são enviadas a nenhum serviço para gerar o documento.</p><label for="diary-scope">Conteúdo do diário</label><select id="diary-scope"><option value="saved">Minhas anotações salvas</option><option value="all">Caderno completo — 365 dias (inclui páginas em branco)</option></select><label class="bd-export-check"><input type="checkbox" id="diary-dates" checked> Incluir data do registro, quando disponível</label><label class="bd-export-check"><input type="checkbox" id="diary-lines"> Incluir espaço extra para escrever à mão</label><button type="button" class="btn pri" id="print-diary">Gerar PDF / Imprimir diário</button><p id="export-diary-msg" class="muted tiny" role="status"></p></div></details>
   <p class="saved" id="journal-status" role="status"></p><div class="jlist" id="jlist"></div>
 </div></section>
@@ -228,6 +229,7 @@ details.per summary::-webkit-details-marker{display:none}
 </div></section>
 
 <div id="toasts" aria-live="polite"></div>
+<dialog id="vdia" aria-labelledby="vdm-label"><div class="vdm-card"><p class="vdm-hi" id="vdm-label">Bom dia! Seu versículo de hoje</p><blockquote id="vdm-text"></blockquote><p class="vdm-ref" id="vdm-ref"></p><div class="onb-actions"><button type="button" class="btn pri" id="vdm-ok">Amém, continuar</button><button type="button" class="btn" id="vdm-share">Compartilhar</button></div></div></dialog>
 <dialog id="onb" aria-labelledby="onb-title"><div class="onb-card">
   <p class="onb-count" id="onb-count"></p>
   <section data-step="0"><h2 id="onb-title">Bem-vindo ao Bom dia com JESUS 🌅</h2><p>Um plano para ler a Bíblia toda em 365 dias, cerca de 15 minutos por dia, na ordem em que os fatos aconteceram.</p><p>Você não precisa saber nada antes. O app explica cada dia e guarda o seu caminho.</p></section>
@@ -244,6 +246,7 @@ details.per summary::-webkit-details-marker{display:none}
 <footer class="foot">Bom dia com JESUS · Plano cronológico da Bíblia em 365 dias · "Lâmpada para os meus pés é a tua palavra" (Salmo 119:105)</footer>
 
 <script src="plano.js"></script>
+<script src="versiculos.js"></script>
 <script src="app.js" defer></script>
 
 <script>document.getElementById('start-reading').addEventListener('click',function(){const d=document.getElementById('read-details');d.open=true;const a=document.querySelector('#chs a');if(a)a.focus();});</script>

@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const KEY='bdcj.v1';
-const DEF=()=>({read:{},notes:{},deletedNotes:{},mode:'ritmo',start:ymd(new Date()),plan:'cron',theme:'auto',fs:0,onb:0,rt:'',bkAt:0,nudge:0});
+const DEF=()=>({read:{},notes:{},deletedNotes:{},mode:'ritmo',start:ymd(new Date()),plan:'cron',theme:'auto',fs:0,onb:0,rt:'',bkAt:0,nudge:0,vd:''});
 let S=DEF();
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
@@ -405,6 +405,28 @@ $('#onb-skip').addEventListener('click',closeOnb);
 onb.addEventListener('cancel',()=>{S.onb=1;save()});
 $('#show-onb').addEventListener('click',openOnb);
 if(!S.onb){if(Object.keys(S.read).length||Object.keys(S.notes).length){S.onb=1;save()}else setTimeout(openOnb,500)}
+
+/* Versículo do dia: cartão na tela inicial e aviso ao abrir (uma vez por dia, depois da boas-vindas) */
+{
+const VD=window.VERSOS||[];
+if(VD.length){
+  const hoje=new Date(),doy=Math.floor((Date.UTC(hoje.getFullYear(),hoje.getMonth(),hoje.getDate())-Date.UTC(hoje.getFullYear(),0,0))/864e5);
+  let off=0;const vcur=()=>VD[(doy+off)%VD.length];
+  const txt=v=>'“'+v[1]+'” — '+v[0];
+  const fill=()=>{const v=vcur();$('#vd-text').textContent=v[1];$('#vd-ref').textContent=v[0];$('#vdm-text').textContent=v[1];$('#vdm-ref').textContent=v[0]};
+  fill();
+  $('#vd-share').addEventListener('click',()=>share(txt(vcur())));
+  $('#vd-copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(txt(vcur())):Promise.reject()).then(()=>toast('Versículo copiado.')).catch(()=>toast('Não foi possível copiar aqui.'))});
+  $('#vd-next').addEventListener('click',()=>{off++;fill()});
+  const dlg=$('#vdia');
+  const fecha=()=>{S.vd=ymd(hoje);save();try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
+  $('#vdm-ok').addEventListener('click',fecha);
+  $('#vdm-share').addEventListener('click',()=>share(txt(vcur())));
+  dlg.addEventListener('cancel',()=>{S.vd=ymd(hoje);save()});
+  dlg.addEventListener('click',e=>{if(e.target===dlg)fecha()});
+  if(S.onb&&S.vd!==ymd(hoje))setTimeout(()=>{if(!document.querySelector('dialog[open]')){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}},700);
+}
+}
 
 /* Pede ao navegador para não apagar os dados do app e recarrega quando há versão nova */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
