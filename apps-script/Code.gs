@@ -20,8 +20,32 @@ const norm_ = x => String(x || '').trim().toLowerCase();
 const txt_ = x => { const s = String(x || '').slice(0, 5000); return /^[=+\-@]/.test(s) ? "'" + s : s; };
 const json_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
+// GET ?ping=ID&v=11 -> contagem anônima de instalações (aba Acessos): primeiro acesso, último acesso e nº de dias com uso
+function ping_(id, ver) {
+  id = String(id || '').replace(/[^a-z0-9]/gi, '').slice(0, 32);
+  if (id.length < 8) return;
+  const ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(PLANILHA_ID);
+  let s = ss.getSheetByName('Acessos');
+  if (!s) { s = ss.insertSheet('Acessos'); s.appendRow(['Instalação', 'Primeiro acesso', 'Último acesso', 'Dias com uso', 'Versão']); s.setFrozenRows(1); }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const ids = s.getRange(2, 1, Math.max(s.getLastRow() - 1, 1), 1).getValues().map(r => String(r[0]));
+    const i = ids.indexOf(id), agora = new Date();
+    if (i < 0) s.appendRow([id, agora, agora, 1, String(ver || '').slice(0, 8)]);
+    else {
+      const r = i + 2, ult = new Date(s.getRange(r, 3).getValue());
+      const novoDia = ult.toDateString() !== agora.toDateString();
+      s.getRange(r, 3).setValue(agora);
+      if (novoDia) s.getRange(r, 4).setValue(Number(s.getRange(r, 4).getValue() || 0) + 1);
+      s.getRange(r, 5).setValue(String(ver || '').slice(0, 8));
+    }
+  } finally { lock.releaseLock(); }
+}
+
 // GET ?user=Nome  -> devolve o progresso dessa pessoa
 function doGet(e) {
+  if (e && e.parameter && e.parameter.ping) { ping_(e.parameter.ping, e.parameter.v); return json_({ ok: true }); }
   const u = norm_(e && e.parameter && e.parameter.user);
   if (!u) return json_({ ok: true, app: 'Bom dia com JESUS' });
   const v = aba_().getDataRange().getValues();

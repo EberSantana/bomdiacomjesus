@@ -364,6 +364,12 @@ if(!S.onb){if(Object.keys(S.read).length||Object.keys(S.notes).length){S.onb=1;s
 
 /* Pede ao navegador para não apagar os dados do app e recarrega quando há versão nova */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+/* Contagem anônima de uso: um código aleatório, no máximo uma vez por dia. Não envia nome, PIN nem anotações. */
+try{
+  let iid=localStorage.getItem('bdcj.iid');if(!iid){iid=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('bdcj.iid',iid)}
+  const hoje=new Date().toDateString();
+  if(localStorage.getItem('bdcj.ping')!==hoje&&navigator.onLine&&location.protocol==='https:'){localStorage.setItem('bdcj.ping',hoje);fetch(URL_PADRAO+'?ping='+iid+'&v=11',{mode:'no-cors'}).catch(()=>{})}
+}catch(e){}
 try{if('serviceWorker' in navigator&&navigator.serviceWorker.controller){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;toast('App atualizado. Recarregando...',[],2500);setTimeout(()=>location.reload(),1200)})}}catch(e){}
 
 syncUI();syncSet();lookUI();applyLook();all();
