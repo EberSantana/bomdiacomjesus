@@ -223,7 +223,7 @@ $('#srecgo').addEventListener('click',recover);
 $('#reccopy').addEventListener('click',()=>{const t=$('#reccode').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Código copiado.')).catch(()=>toast('Selecione e copie o código manualmente.'))});
 $('#recdone').addEventListener('click',()=>{$('#reccode').textContent='';$('#recbox').hidden=true});
 function syncUI(){
-  $('#surl').value=SY.url===URL_PADRAO?'':SY.url;$('#suser').value=SY.name||'';$('#spin').value='';
+  $('#suser').value=SY.name||'';$('#spin').value='';
   $('#sgo').textContent=on()?'Atualizar agora':'Conectar e sincronizar';$('#soff').hidden=!on();
   $('#spinbox').hidden=on();$('#forgot').hidden=on();
   if(on())status(SY.last?'☁ Conectado como '+SY.name+'.':'☁ Conectado como '+SY.name+'.');else status('');
@@ -231,7 +231,7 @@ function syncUI(){
 $('#sgo').addEventListener('click',async()=>{
   const msg=t=>{$('#smsg').textContent=t};
   if(on()){await pull();flush();return}
-  const name=$('#suser').value.trim(),pin=$('#spin').value.trim(),url=$('#surl').value.trim()||URL_PADRAO;
+  const name=$('#suser').value.trim(),pin=$('#spin').value.trim(),url=URL_PADRAO;
   if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){msg('O link avançado precisa começar com https://script.google.com/. Deixe o campo vazio para usar o padrão.');return}
   if(name.length<2||name.length>40){msg('Digite seu nome (2 a 40 letras).');return}
   if(!/^\d{4,8}$/.test(pin)){msg('Crie um PIN só com números, de 4 a 8 dígitos. Você vai usá-lo nos outros aparelhos.');return}
