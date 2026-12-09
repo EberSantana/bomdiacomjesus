@@ -250,13 +250,13 @@ function bdPrintLines(parent,count){for(let i=0;i<count;i++)parent.append(bdPrin
 function bdPrintDate(value){if(!value)return '';const d=new Date(value);return Number.isFinite(d.getTime())?d.toLocaleDateString('pt-BR'):''}
 function bdPrintBase(title,subtitle){
  const root=bdPrintNode('article','bd-print-document');const header=bdPrintNode('header','bd-print-header');
- const logo=bdPrintNode('img');logo.src=document.querySelector('.bd-brand img').src;logo.alt='Bom dia com JESUS — Alimento para a Alma';
+ const logo=bdPrintNode('img');logo.src=document.querySelector('.bd-brand img').src;logo.alt='Bom dia com JESUS — Alimento para o Espírito';
  header.append(logo,bdPrintNode('h1','',title),bdPrintNode('p','',subtitle),bdPrintNode('p','bd-print-meta','Nome: __________________________________________________'),bdPrintNode('p','bd-print-meta','Gerado em '+new Date().toLocaleDateString('pt-BR')));
  root.append(header);return root;
 }
 function bdOpenPrint(root,title,msg){
  const previous=document.querySelector('.bd-print-document');if(previous)previous.remove();
- const footer=bdPrintNode('footer','bd-print-footer','Bom dia com JESUS • Alimento para a Alma — '+location.origin+location.pathname);
+ const footer=bdPrintNode('footer','bd-print-footer','Bom dia com JESUS • Alimento para o Espírito — '+location.origin+location.pathname);
  root.append(footer);document.body.append(root);document.body.classList.add('bd-printing');
  const priorTitle=document.title;document.title=title;
  const cleanup=()=>{document.body.classList.remove('bd-printing');root.remove();document.title=priorTitle;window.removeEventListener('afterprint',cleanup)};
