@@ -138,3 +138,20 @@ input[type=password]{width:100%;min-height:50px;font-size:16px}
 :root[data-theme=dark] .bd-read details[open] .btn:not(.pri):not(.done){background:var(--card);color:var(--ink)}
 :root[data-theme=dark] .bd-read details[open] .muted{color:var(--mute)}
 :root[data-theme=dark] .bd-read,:root[data-theme=dark] .bd-read h2,:root[data-theme=dark] .bd-read h3,:root[data-theme=dark] .bd-read #note,:root[data-theme=dark] .bd-read .bd-label,:root[data-theme=dark] .bd-read p{color:var(--ink)}
+
+/* V11.1: espaçamento mais compacto em todo o site. */
+.band,.bd-secondary{padding-top:20px!important;padding-bottom:20px!important}
+#diario{padding-top:0!important}
+.bd-features{padding-bottom:6px}
+.bd-main{padding-bottom:10px}
+.band h2{margin:0 0 6px}
+.band h2+p{margin:0 0 10px}
+.steps{margin-top:12px;gap:12px}
+.step{padding:16px}
+.jlist:empty{display:none}
+.jlist .empty,.empty{padding:10px 4px}
+#journal-status:empty{display:none}
+.agrid{gap:12px}
+.agrid .box{padding:16px}
+.foot{padding-top:16px;padding-bottom:16px}
+@media(max-width:800px){.band,.bd-secondary{padding-top:14px!important;padding-bottom:14px!important}.steps{gap:10px}}
