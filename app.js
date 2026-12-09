@@ -225,7 +225,7 @@ $('#recdone').addEventListener('click',()=>{$('#reccode').textContent='';$('#rec
 function syncUI(){
   $('#suser').value=SY.name||'';$('#spin').value='';
   $('#sgo').textContent=on()?'Atualizar agora':'Conectar e sincronizar';$('#soff').hidden=!on();
-  $('#spinbox').hidden=on();$('#forgot').hidden=on();
+  $('#spinbox').hidden=on();$('#spinhelp').hidden=on();$('#forgot').hidden=on();
   if(on())status(SY.last?'☁ Conectado como '+SY.name+'.':'☁ Conectado como '+SY.name+'.');else status('');
 }
 $('#sgo').addEventListener('click',async()=>{

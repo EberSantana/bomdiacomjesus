@@ -154,78 +154,73 @@ details.per summary::-webkit-details-marker{display:none}
   <p class="saved" id="journal-status" role="status"></p><div class="jlist" id="jlist"></div>
 </div></section>
 
-<style>
-.aj{background:var(--soft)}
-.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}.box h3{font-size:19px;font-weight:900;margin-bottom:8px}
-.radio{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}.radio input{width:22px;height:22px;margin-top:2px;accent-color:var(--acc)}
-.ol{padding-left:20px;margin:6px 0}
-.danger{border-color:var(--coral);color:var(--coral)}
-.confirm{display:none;margin-top:10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--coral) 14%,transparent)}
-@media(max-width:820px){.agrid{grid-template-columns:1fr}}
-</style>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="a-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15ZM10 21h4"/></symbol><symbol id="a-cloud" viewBox="0 0 24 24"><path d="M7 18h10.5A4 4 0 0 0 18 10a6 6 0 0 0-11.5-1A4.5 4.5 0 0 0 7 18Z"/></symbol><symbol id="a-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6ZM9 12l2 2 4-4"/></symbol><symbol id="a-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></symbol><symbol id="a-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol><symbol id="a-share" viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M8 7l4-4 4 4"/></symbol><symbol id="a-save" viewBox="0 0 24 24"><path d="M5 4h12l2 2v14H5ZM8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="a-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20ZM12 10v5m0 3h.01"/></symbol></svg>
 <section class="band aj bd-secondary" id="ajustes"><div class="wrap">
   <h2>Ajustes e instalação</h2>
-  <div class="agrid">
-    <div class="box"><h3>Qual é o "dia de hoje"?</h3>
-      <label class="radio"><input type="radio" name="mode" value="ritmo"><span><b>No meu ritmo</b><br><span class="muted">Abre sempre no primeiro dia que você ainda não leu. Ideal para não desanimar se atrasar.</span></span></label>
-      <label class="radio"><input type="radio" name="mode" value="cal"><span><b>Pelo calendário</b><br><span class="muted">Dia 1 é a data de início abaixo, e o plano avança um dia por dia.</span></span></label>
-      <label class="f" for="start">Data de início</label><input type="date" id="start">
-    </div>
-    <div class="box"><h3>Instalar no celular</h3>
-      <button class="btn pri" id="install" hidden>Instalar o app</button>
-      <p><b>Android (Chrome):</b></p><ol class="ol"><li>Toque nos três pontinhos ⋮</li><li>Escolha "Instalar app" ou "Adicionar à tela inicial".</li></ol>
-      <p><b>iPhone (Safari):</b></p><ol class="ol"><li>Toque no botão Compartilhar.</li><li>Escolha "Adicionar à Tela de Início".</li></ol>
-      <p class="tiny muted">Depois de instalado, o app abre como um aplicativo e funciona até sem internet (os capítulos precisam de internet).</p>
-    </div>
-    <div class="box" id="nuvem"><h3>Salvar na nuvem (planilha do Google)</h3>
-      <p class="muted">Guarda seu progresso e seu diário na nuvem, para continuar em qualquer aparelho. Seu versículo e sua reflexão são cifrados no seu aparelho antes de sair: só quem tem seu nome e PIN consegue ler.</p>
-      <label class="f" for="suser">Seu nome</label><input type="text" id="suser" placeholder="Ex.: Eber" autocomplete="name" maxlength="40">
-      <div id="spinbox"><label class="f" for="spin">PIN (de 4 a 8 números)</label><input type="password" id="spin" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" placeholder="Ex.: 4821"><p class="tiny muted">Anote seu PIN. Se esquecer, não é possível recuperar o diário salvo na nuvem.</p></div>
-      <details class="adv" id="forgot"><summary>Esqueci meu PIN</summary><p class="tiny muted">Use o código de recuperação de 20 letras e números que o app mostrou quando você conectou pela primeira vez.</p><label class="f" for="srec">Código de recuperação</label><input type="text" id="srec" placeholder="ABCD-EFGH-JKLM-NPQR-STUV" autocomplete="off" autocapitalize="characters" maxlength="30"><div class="tools" style="margin:10px 0 0"><button class="btn" id="srecgo" type="button">Recuperar acesso</button></div></details>
-      <div id="recbox" class="recbox" hidden role="alert"><b>Seu código de recuperação</b><p class="muted">Anote em um lugar seguro. Ele aparece só agora e não pode ser mostrado de novo. Com ele você entra em outro aparelho se esquecer o PIN.</p><code id="reccode"></code><div class="tools" style="margin:10px 0 0"><button class="btn pri" id="reccopy" type="button">Copiar código</button><button class="btn" id="recdone" type="button">Já anotei</button></div></div>
-      
-      <div class="tools" style="margin:12px 0 0"><button class="btn pri" id="sgo">Conectar e sincronizar</button><button class="btn" id="soff" hidden>Desconectar</button></div>
-      <div class="saved" id="smsg" aria-live="polite"></div>
-    </div>
-    <div class="box" id="privacidade"><h3>Privacidade</h3>
-      <p class="muted">O app funciona sem cadastro. Seu progresso e suas anotações ficam neste aparelho.</p>
-      <p class="muted">Se você ativar "Salvar na nuvem", enviamos para uma planilha do Google o seu nome, os dias lidos e as datas. O versículo e a reflexão são cifrados no seu aparelho e o administrador não consegue lê-los.</p>
-      <p class="muted">Também contamos aparelhos de forma anônima (um código aleatório, uma vez por dia), sem nome nem conteúdo. Para apagar seus dados da nuvem, peça ao administrador informando o seu nome. Nada é vendido ou compartilhado com terceiros.</p>
-    </div>
-    <div class="box"><h3>Aparência</h3>
-      <p><b>Tema</b></p>
-      <div class="seg" role="radiogroup" aria-label="Tema"><label><input type="radio" name="theme" value="auto"><span>Automático</span></label><label><input type="radio" name="theme" value="light"><span>Claro</span></label><label><input type="radio" name="theme" value="dark"><span>Escuro</span></label></div>
-      <p><b>Tamanho da letra</b></p>
-      <div class="seg" role="radiogroup" aria-label="Tamanho da letra"><label><input type="radio" name="fs" value="0"><span>Normal</span></label><label><input type="radio" name="fs" value="1"><span>Grande</span></label><label><input type="radio" name="fs" value="2"><span>Maior</span></label></div>
-    </div>
-    <div class="box"><h3>Plano de leitura</h3>
-      <label class="radio"><input type="radio" name="plan" value="cron"><span><b>Cronológico</b><br><span class="muted">Do Gênesis ao Apocalipse, na ordem dos acontecimentos.</span></span></label>
-      <label class="radio"><input type="radio" name="plan" value="ev"><span><b>Jesus primeiro</b><br><span class="muted">Começa pelos 4 Evangelhos e depois segue o cronológico. Bom para quem está começando.</span></span></label>
+  <p class="muted aj-lead">Personalize a leitura, proteja seu diário e instale o app no celular.</p>
+  <nav class="aj-nav" aria-label="Seções dos ajustes"><a href="#aj-leitura">Leitura</a><a href="#aj-dados">Conta e dados</a><a href="#aj-visual">Aparência</a><a href="#aj-app">Aplicativo</a></nav>
+
+  <div class="ag" id="aj-leitura"><h3 class="ag-t">Leitura</h3><div class="agrid">
+    <div class="box"><div class="box-h"><span class="ico"><svg class="bd-icon" aria-hidden="true"><use href="#i-book"/></svg></span><div><h3>Plano de leitura</h3><p class="sub">Escolha por onde começar. Dá para trocar sem perder o que já leu.</p></div></div>
+      <label class="radio"><input type="radio" name="plan" value="cron"><span><b>Cronológico</b><span class="muted">Do Gênesis ao Apocalipse, na ordem dos acontecimentos.</span></span></label>
+      <label class="radio"><input type="radio" name="plan" value="ev"><span><b>Jesus primeiro</b><span class="muted">Começa pelos 4 Evangelhos e depois segue o cronológico. Bom para quem está começando.</span></span></label>
       <p class="tiny muted" id="plan-cur"></p>
     </div>
-    <div class="box"><h3>Lembrete diário</h3>
-      <p class="muted">Escolha o horário e adicione ao calendário do celular. O lembrete se repete todo dia. Dentro do app, também avisamos se a leitura do dia ainda não foi feita.</p>
-      <label class="f" for="rtime">Horário</label><input type="time" id="rtime" value="07:00">
-      <div class="tools" style="margin:12px 0 0"><button class="btn pri" id="radd" type="button">Adicionar ao calendário</button><button class="btn" id="roff" type="button">Desligar aviso</button></div>
+    <div class="box"><div class="box-h"><span class="ico"><svg class="bd-icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><h3>Qual é o "dia de hoje"?</h3><p class="sub">Define em que dia do plano o app abre.</p></div></div>
+      <label class="radio"><input type="radio" name="mode" value="ritmo"><span><b>No meu ritmo</b><span class="muted">Abre no primeiro dia ainda não lido. Ideal para não desanimar se atrasar.</span></span></label>
+      <label class="radio"><input type="radio" name="mode" value="cal"><span><b>Pelo calendário</b><span class="muted">O dia 1 é a data de início e o plano avança um dia por dia.</span></span></label>
+      <label class="f" for="start">Data de início</label><input type="date" id="start">
+    </div>
+    <div class="box wide"><div class="box-h"><span class="ico"><svg class="bd-icon" aria-hidden="true"><use href="#a-bell"/></svg></span><div><h3>Lembrete diário</h3><p class="sub">Escolha o horário e adicione ao calendário do celular. Ele se repete todo dia. Dentro do app, também avisamos se a leitura do dia ainda não foi feita.</p></div></div>
+      <div class="row-form"><div><label class="f" for="rtime">Horário</label><input type="time" id="rtime" value="07:00"></div><div class="tools"><button class="btn pri" id="radd" type="button">Adicionar ao calendário</button><button class="btn" id="roff" type="button">Desligar aviso</button></div></div>
       <div class="saved" id="rmsg" aria-live="polite"></div>
     </div>
-    <div class="box"><h3>Convide um amigo</h3>
-      <p class="muted">Compartilhe o app pelo WhatsApp ou por outro aplicativo.</p>
-      <div class="tools"><button class="btn pri" id="share-app" type="button">Compartilhar o app</button><button class="btn" id="show-onb" type="button">Rever boas-vindas</button></div>
+  </div></div>
+
+  <div class="ag" id="aj-dados"><h3 class="ag-t">Conta e dados</h3><div class="agrid">
+    <div class="box wide" id="nuvem"><div class="box-h"><span class="ico"><svg class="bd-icon" aria-hidden="true"><use href="#a-cloud"/></svg></span><div><h3>Salvar na nuvem</h3><p class="sub">Guarda seu progresso e seu diário na planilha do Google, para continuar em qualquer aparelho. Versículo e reflexão são cifrados no seu aparelho antes de sair: só quem tem seu nome e PIN consegue ler.</p></div></div>
+      <div class="cloud-grid">
+        <div><label class="f" for="suser">Seu nome</label><input type="text" id="suser" placeholder="Ex.: Eber" autocomplete="name" maxlength="40"></div>
+        <div id="spinbox"><label class="f" for="spin">PIN (de 4 a 8 números)</label><input type="password" id="spin" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" placeholder="Ex.: 4821"></div>
+      </div>
+      <p class="tiny muted" id="spinhelp">Anote seu PIN. Ao conectar pela primeira vez, o app mostra um código de recuperação para o caso de você esquecê-lo.</p>
+      <div id="recbox" class="recbox" hidden role="alert"><b>Seu código de recuperação</b><p class="muted">Anote em um lugar seguro. Ele aparece só agora e não pode ser mostrado de novo. Com ele você entra em outro aparelho se esquecer o PIN.</p><code id="reccode"></code><div class="tools" style="margin:10px 0 0"><button class="btn pri" id="reccopy" type="button">Copiar código</button><button class="btn" id="recdone" type="button">Já anotei</button></div></div>
+      <div class="tools"><button class="btn pri" id="sgo">Conectar e sincronizar</button><button class="btn" id="soff" hidden>Desconectar</button></div>
+      <div class="saved" id="smsg" aria-live="polite"></div>
+      <details class="adv" id="forgot"><summary>Esqueci meu PIN</summary><p class="tiny muted">Use o código de recuperação de 20 letras e números que o app mostrou quando você conectou pela primeira vez.</p><label class="f" for="srec">Código de recuperação</label><input type="text" id="srec" placeholder="ABCD-EFGH-JKLM-NPQR-STUV" autocomplete="off" autocapitalize="characters" maxlength="30"><div class="tools" style="margin:10px 0 0"><button class="btn" id="srecgo" type="button">Recuperar acesso</button></div></details>
     </div>
-    <div class="box"><h3>Cópia de segurança</h3>
-      <p class="muted">Seu progresso fica só neste aparelho. Copie o código para guardar ou levar para outro aparelho.</p>
-      <div class="tools" style="margin:8px 0"><button class="btn" id="bk">Copiar código</button><button class="btn" id="rs">Restaurar</button></div>
-      <textarea id="bktxt" placeholder="Cole aqui um código copiado antes e toque em Restaurar" style="min-height:80px"></textarea>
+    <div class="box"><div class="box-h"><span class="ico"><svg class="bd-icon" aria-hidden="true"><use href="#a-save"/></svg></span><div><h3>Cópia de segurança</h3><p class="sub">Seu progresso fica neste aparelho. Copie o código para guardar ou levar para outro aparelho.</p></div></div>
+      <div class="tools"><button class="btn" id="bk">Copiar código</button><button class="btn" id="rs">Restaurar</button></div>
+      <textarea id="bktxt" placeholder="Cole aqui um código copiado antes e toque em Restaurar" style="min-height:84px"></textarea>
       <div class="saved" id="bkmsg" aria-live="polite"></div>
     </div>
-    <div class="box"><h3>Recomeçar</h3>
-      <p class="muted">Apaga as marcações e o diário deste aparelho.</p>
+    <div class="box" id="privacidade"><div class="box-h"><span class="ico"><svg class="bd-icon" aria-hidden="true"><use href="#a-shield"/></svg></span><div><h3>Privacidade</h3></div></div>
+      <ul class="plist"><li>O app funciona sem cadastro. Progresso e anotações ficam neste aparelho.</li><li>Com "Salvar na nuvem", enviamos para uma planilha do Google seu nome, os dias lidos e as datas. Versículo e reflexão seguem cifrados e o administrador não consegue lê-los.</li><li>Contamos aparelhos de forma anônima (um código aleatório, uma vez por dia), sem nome nem conteúdo.</li><li>Para apagar seus dados da nuvem, peça ao administrador informando seu nome. Nada é vendido ou compartilhado com terceiros.</li></ul>
+    </div>
+  </div></div>
+
+  <div class="ag" id="aj-visual"><h3 class="ag-t">Aparência</h3><div class="agrid">
+    <div class="box wide"><div class="box-h"><span class="ico"><svg class="bd-icon" aria-hidden="true"><use href="#a-sun"/></svg></span><div><h3>Tema e tamanho da letra</h3><p class="sub">Deixe a leitura confortável para os seus olhos.</p></div></div>
+      <div class="two"><div><p class="lbl">Tema</p>
+      <div class="seg" role="radiogroup" aria-label="Tema"><label><input type="radio" name="theme" value="auto"><span>Automático</span></label><label><input type="radio" name="theme" value="light"><span>Claro</span></label><label><input type="radio" name="theme" value="dark"><span>Escuro</span></label></div></div>
+      <div><p class="lbl">Tamanho da letra</p>
+      <div class="seg" role="radiogroup" aria-label="Tamanho da letra"><label><input type="radio" name="fs" value="0"><span>Normal</span></label><label><input type="radio" name="fs" value="1"><span>Grande</span></label><label><input type="radio" name="fs" value="2"><span>Maior</span></label></div></div></div>
+    </div>
+  </div></div>
+
+  <div class="ag" id="aj-app"><h3 class="ag-t">Aplicativo</h3><div class="agrid">
+    <div class="box wide"><div class="box-h"><span class="ico"><svg class="bd-icon" aria-hidden="true"><use href="#a-phone"/></svg></span><div><h3>Instalar no celular</h3><p class="sub">Depois de instalado, o app abre como um aplicativo e funciona até sem internet (os capítulos precisam de internet).</p></div></div>
+      <button class="btn pri" id="install" hidden>Instalar o app</button>
+      <div class="two steps2"><div class="how"><b>Android (Chrome)</b><ol class="ol"><li>Toque nos três pontinhos ⋮</li><li>Escolha "Instalar app" ou "Adicionar à tela inicial".</li></ol></div><div class="how"><b>iPhone (Safari)</b><ol class="ol"><li>Toque no botão Compartilhar.</li><li>Escolha "Adicionar à Tela de Início".</li></ol></div></div>
+    </div>
+    <div class="box"><div class="box-h"><span class="ico"><svg class="bd-icon" aria-hidden="true"><use href="#a-share"/></svg></span><div><h3>Convide um amigo</h3><p class="sub">Compartilhe o app pelo WhatsApp ou por outro aplicativo.</p></div></div>
+      <div class="tools"><button class="btn pri" id="share-app" type="button">Compartilhar o app</button><button class="btn" id="show-onb" type="button">Rever boas-vindas</button></div>
+    </div>
+    <div class="box dz"><div class="box-h"><span class="ico"><svg class="bd-icon" aria-hidden="true"><use href="#a-alert"/></svg></span><div><h3>Recomeçar</h3><p class="sub">Apaga as marcações e o diário deste aparelho. Não afeta o que já foi salvo na nuvem.</p></div></div>
       <button class="btn danger" id="reset">Apagar tudo</button>
       <div class="confirm" id="conf"><b>Tem certeza?</b> Isso não pode ser desfeito. <div class="tools" style="margin:8px 0 0"><button class="btn danger" id="yes">Sim, apagar</button><button class="btn" id="no">Cancelar</button></div></div>
     </div>
-  </div>
+  </div></div>
 </div></section>
 
 <div id="toasts" aria-live="polite"></div>

@@ -254,3 +254,61 @@ dialog#vdia::backdrop{background:#041c24c4}
 .step>.tools{margin-top:12px;padding-top:0}
 .step ul{margin-bottom:4px}
 .step#reflexao textarea{min-height:130px}
+
+/* V13: Ajustes e instalação organizados em grupos, com cartões padronizados. */
+.aj-lead{margin:4px 0 0;max-width:62ch}
+.aj-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.aj-nav a{text-decoration:none;font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--acc)}
+.aj-nav a:hover{border-color:var(--acc)}
+.ag{margin-top:28px;scroll-margin-top:100px}
+.ag-t{margin:0 0 12px;font:900 13px/1 Montserrat,Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px}
+.ag-t::after{content:"";flex:1;height:1px;background:var(--line)}
+.agrid{margin-top:0!important;gap:16px!important;align-items:stretch}
+.agrid .box{display:flex;flex-direction:column;gap:0;padding:22px!important;border-radius:20px!important}
+.agrid .box.wide{grid-column:1/-1}
+.box-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.box-h .ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--acc)}
+.box-h .ico .bd-icon{width:22px;height:22px}
+.box-h h3{margin:2px 0 0!important;font-size:18px!important}
+.box-h .sub{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.45;max-width:72ch}
+.agrid .box label.f{margin:14px 0 6px}
+.agrid .box .tools{margin:14px 0 0}
+.agrid .box .saved{margin-top:8px}
+/* opções como cartões selecionáveis */
+.agrid .radio{margin:0 0 8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);align-items:flex-start;transition:border-color .15s,background .15s}
+.agrid .radio:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.agrid .radio span{display:flex;flex-direction:column;gap:2px;font-size:14.5px}
+.agrid .radio span .muted{font-size:13.5px;line-height:1.4}
+.agrid .radio:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.agrid .radio input{margin-top:3px}
+.row-form{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.row-form>div:first-child{flex:0 0 180px}
+.row-form .tools{margin:0!important}
+.cloud-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.cloud-grid>div[hidden]{display:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lbl{margin:0 0 6px;font-weight:800;font-size:14px}
+.agrid .seg{margin:0}
+.how{padding:14px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.how .ol{margin:8px 0 0;padding-left:20px;font-size:14.5px}
+#install{align-self:flex-start;margin-bottom:12px}
+.plist{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--mute);font-size:14px;line-height:1.5}
+.box.dz{border-color:color-mix(in srgb,#c0483c 45%,var(--line))!important}
+.box.dz .box-h .ico{background:#c0483c1c;color:#b23b30}
+.box.dz .btn.danger{align-self:flex-start;color:#b23b30;border-color:#c0483c}
+.box.dz .btn.danger:hover{background:#c0483c14}
+details.adv{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--soft)}
+details.adv>summary{cursor:pointer;font-weight:800;color:var(--acc);padding:12px 0;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::after{content:"+";font-size:20px}details.adv[open]>summary::after{content:"−"}
+details.adv[open]{padding-bottom:14px}
+@media(max-width:820px){.cloud-grid,.two{grid-template-columns:1fr}.row-form>div:first-child{flex:1 1 100%}.row-form .tools{width:100%}.row-form .tools .btn{flex:1 1 auto}.aj-nav{position:sticky;top:78px;z-index:5;background:var(--soft);padding:8px 0;margin:10px 0 0;overflow-x:auto;flex-wrap:nowrap}.aj-nav a{white-space:nowrap}}
+.aj{background:var(--soft)}
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{background:var(--card);border:1px solid var(--line);box-shadow:0 4px 15px #12333a0a}
+.radio{display:flex;gap:12px;cursor:pointer}.radio input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
+.ol{padding-left:20px;margin:6px 0}
+.danger{border-color:#c0483c;color:#b23b30}
+.confirm{display:none;margin-top:12px;padding:14px;border-radius:14px;background:#c0483c14}
+input[type=password],input[type=time],input[type=number]{width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}
+@media(max-width:820px){.agrid{grid-template-columns:1fr}}
