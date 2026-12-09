@@ -1,7 +1,7 @@
 {
   "name": "Bom dia com JESUS",
   "short_name": "Bom dia JESUS",
-  "description": "Leitura diária da Bíblia em 365 dias, oração, reflexão e diário espiritual. Alimento para a Alma.",
+  "description": "Leitura diária da Bíblia em 365 dias, oração, reflexão e diário espiritual. Alimento para o Espírito.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
