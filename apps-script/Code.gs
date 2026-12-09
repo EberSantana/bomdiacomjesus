@@ -3,7 +3,9 @@
  * Cole este código em: Planilha > Extensões > Apps Script
  * Depois: Implantar > Nova implantação > App da Web
  *   Executar como: Eu | Quem pode acessar: Qualquer pessoa
- * Copie o link do app da Web e cole no app (Ajustes > Salvar na planilha).
+ * O app já vem com o link embutido; só republique (Implantar > Gerenciar implantações > Nova versão) ao alterar este código.
+ * Abas: Progresso (dados), Acessos (contagem anônima), Painel e Admin (fórmulas, criadas na planilha).
+ * Linhas com '#rec' guardam o bloco cifrado do código de recuperação do PIN.
  */
 const ABA = 'Progresso';
 const PLANILHA_ID = '1T2Rl2JnDFpHRwj6gihXWpPv00N5dg6QhrUWdaIAaN18';

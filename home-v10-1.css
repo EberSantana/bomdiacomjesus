@@ -190,3 +190,7 @@ input[type=password]{width:100%;min-height:50px;font-size:16px}
 /* Mobile */
 @media(max-width:800px){.band h2{font-size:22px}.jlist .empty{padding:26px 16px}}
 #diario .wrap{gap:10px}#diario .jlist,#diario .saved{margin:0}#diario .bd-export{margin:0}#diario .tools{margin:0!important}
+
+/* V11.4: código de recuperação e privacidade. */
+.recbox{margin:12px 0 0;padding:16px;border:2px solid var(--gold);border-radius:16px;background:var(--d1)}
+.recbox code{display:block;margin:8px 0;padding:14px;border-radius:12px;background:var(--card);border:1px dashed var(--gold);font:800 20px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;user-select:all;word-break:break-all}

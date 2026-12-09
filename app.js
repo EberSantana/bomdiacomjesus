@@ -178,10 +178,54 @@ async function pull(){
     return true;
   }catch(e){status('Não consegui falar com a planilha agora. Verifique a internet e tente de novo.');return false}
 }
+/* ---- código de recuperação do PIN ----
+   Na primeira conexão o app cria um código (mostrado uma única vez). Ele cifra o identificador e a chave da pessoa
+   e guarda só esse bloco cifrado na planilha. Com nome + código, qualquer aparelho recupera o acesso. */
+const ALFA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function newCode(){const r=crypto.getRandomValues(new Uint8Array(20));let s='';r.forEach((x,i)=>{s+=ALFA[x%32];if(i%4===3&&i<19)s+='-'});return s}
+async function recDerive(name,code){
+  const nm=name.trim().toLowerCase().replace(/\s+/g,' '),c=code.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const base=await crypto.subtle.importKey('raw',te.encode(c),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:te.encode('bdcj-rec:'+nm),iterations:150000,hash:'SHA-256'},base,512));
+  return {uid:nm+'#rec',key:await crypto.subtle.importKey('raw',bits.slice(32),'AES-GCM',false,['encrypt','decrypt'])};
+}
+async function recGet(uid){const r=await fetch(SY.url+(SY.url.includes('?')?'&':'?')+'user='+encodeURIComponent(uid));const j=await r.json();return j&&j.ok&&j.notes&&j.notes[1]?j.notes[1].v:''}
+async function ensureRec(name){
+  try{
+    if(SY.rec||!(window.crypto&&crypto.subtle))return;
+    const nm=name.trim().toLowerCase().replace(/\s+/g,' ');
+    // se já existe um código para este nome (criado em outro aparelho), não cria outro para não invalidar o anterior
+    if(await recGet(nm+'#rec')){SY.rec=1;saveSY();return}
+    const code=newCode(),d=await recDerive(name,code);
+    const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},d.key,te.encode(JSON.stringify({u:SY.uid,k:SY.ek}))));
+    const o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);
+    await fetch(SY.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({user:d.uid,items:[{day:1,reading:'recuperacao',read:null,v:'rec1:'+b64(o),r:''}]})});
+    SY.rec=1;saveSY();
+    $('#reccode').textContent=code;$('#recbox').hidden=false;location.hash='nuvem';
+    toast('Anote seu código de recuperação. Ele aparece só desta vez.',[],12000);
+  }catch(e){}
+}
+async function recover(){
+  const msg=t=>{$('#smsg').textContent=t},name=$('#suser').value.trim(),code=$('#srec').value.trim();
+  if(name.length<2){msg('Digite seu nome, igual ao que você usou ao conectar.');return}
+  if(code.replace(/[^A-Za-z0-9]/g,'').length<20){msg('O código de recuperação tem 20 letras e números (ex.: ABCD-EFGH-JKLM-NPQR-STUV).');return}
+  if(!(window.crypto&&crypto.subtle)){msg('Abra o app pelo endereço https para recuperar.');return}
+  const b=$('#srecgo');b.disabled=true;msg('Procurando seu acesso...');
+  try{
+    const d=await recDerive(name,code),blob=await recGet(d.uid);
+    if(!blob.startsWith('rec1:'))throw new Error('nf');
+    const o=unb64(blob.slice(5)),j=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:o.slice(0,12)},d.key,o.slice(12))));
+    SY={...SY,name,uid:j.u,ek:j.k,pend:[],last:0,rec:1};CK=null;saveSY();syncUI();await pull();
+  }catch(e){msg('Não encontrei esse acesso. Confira o nome e o código. O código só existe para quem conectou depois da versão 11.4.')}
+  b.disabled=false;
+}
+$('#srecgo').addEventListener('click',recover);
+$('#reccopy').addEventListener('click',()=>{const t=$('#reccode').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Código copiado.')).catch(()=>toast('Selecione e copie o código manualmente.'))});
+$('#recdone').addEventListener('click',()=>{$('#reccode').textContent='';$('#recbox').hidden=true});
 function syncUI(){
   $('#surl').value=SY.url===URL_PADRAO?'':SY.url;$('#suser').value=SY.name||'';$('#spin').value='';
   $('#sgo').textContent=on()?'Atualizar agora':'Conectar e sincronizar';$('#soff').hidden=!on();
-  $('#spinbox').hidden=on();
+  $('#spinbox').hidden=on();$('#forgot').hidden=on();
   if(on())status(SY.last?'☁ Conectado como '+SY.name+'.':'☁ Conectado como '+SY.name+'.');else status('');
 }
 $('#sgo').addEventListener('click',async()=>{
@@ -193,11 +237,11 @@ $('#sgo').addEventListener('click',async()=>{
   if(!/^\d{4,8}$/.test(pin)){msg('Crie um PIN só com números, de 4 a 8 dígitos. Você vai usá-lo nos outros aparelhos.');return}
   if(!(window.crypto&&crypto.subtle)){msg('Este navegador não consegue proteger o diário. Abra o app pelo endereço https.');return}
   const btn=$('#sgo');btn.disabled=true;msg('Protegendo e conectando...');
-  try{const d=await derive(name,pin);SY={...SY,url,name,uid:d.uid,ek:d.ek,pend:[],last:0};delete SY.user;CK=null;saveSY();syncUI();await pull()}
+  try{const d=await derive(name,pin);SY={...SY,url,name,uid:d.uid,ek:d.ek,pend:[],last:0};delete SY.user;CK=null;saveSY();syncUI();const okp=await pull();if(okp)await ensureRec(name)}
   catch(e){msg('Não foi possível conectar. Tente novamente.')}
   btn.disabled=false;
 });
-$('#soff').addEventListener('click',()=>{SY={url:URL_PADRAO,uid:'',name:'',ek:'',pend:[],last:0};CK=null;saveSY();syncUI();$('#smsg').textContent='Desconectado. O progresso continua salvo neste aparelho.';nudge()});
+$('#soff').addEventListener('click',()=>{SY={url:URL_PADRAO,uid:'',name:'',ek:'',pend:[],last:0};$('#recbox').hidden=true;CK=null;saveSY();syncUI();$('#smsg').textContent='Desconectado. O progresso continua salvo neste aparelho.';nudge()});
 window.addEventListener('online',flush);
 
 /* Exportação local — impressão nativa do navegador (PDF ou papel). */
