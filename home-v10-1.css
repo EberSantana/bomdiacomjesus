@@ -242,3 +242,15 @@ dialog#vdia::backdrop{background:#041c24c4}
 @media(max-width:800px){.bd-vdia{padding:18px}.bd-vdia-actions{width:100%}.bd-vdia-actions .btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:no-preference){dialog#vdia[open]{animation:vdin .35s ease}@keyframes vdin{from{opacity:0;transform:translateY(12px) scale(.98)}}}
 #diario .tools .saved:empty{display:none}
+
+/* V12.1: ações da anotação em uma linha, ícone sobre o rótulo. */
+.bd-note-actions{display:grid!important;grid-template-columns:1fr 1fr 1.3fr 1fr;gap:8px!important;margin-top:16px}
+.bd-note-actions .btn{flex-direction:column;gap:5px!important;min-height:60px!important;padding:8px 4px!important;font-size:12.5px!important;font-weight:800;letter-spacing:-.01em;line-height:1.15;border-radius:14px;white-space:nowrap}
+.bd-note-actions .btn .bd-icon{width:20px!important;height:20px!important}
+.bd-note-actions .btn.pri{box-shadow:0 4px 10px #00515c33}
+.bd-note-actions .btn:disabled,.bd-note-actions .btn[aria-disabled=true]{opacity:.5}
+@media(max-width:420px){.bd-note-actions{gap:6px!important}.bd-note-actions .btn{font-size:11.5px!important;padding:8px 2px!important}}
+.step>label.f:first-of-type,.step#reflexao>label.f:first-of-type{margin-top:14px;padding-top:0}
+.step>.tools{margin-top:12px;padding-top:0}
+.step ul{margin-bottom:4px}
+.step#reflexao textarea{min-height:130px}
