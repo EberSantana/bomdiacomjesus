@@ -1,4 +1,4 @@
-const CACHE='bdcj-v13-1';
+const CACHE='bdcj-v14-1';
 const ASSETS=["./","./index.html","./app.js","./plano.js","./versiculos.js","./home-v10-1.css","./manifest.webmanifest","./assets/fonts/fonts.css","./assets/fonts/nunito-latin-wght-normal.woff2","./assets/fonts/nunito-latin-wght-italic.woff2","./assets/fonts/montserrat-latin-wght-normal.woff2","./assets/v10-1/amanhecer.webp","./assets/v10-1/biblia.webp","./assets/v10-1/logo.webp","./assets/v10-1/icone-app.svg","./assets/v10-1/icone-192.png","./assets/v10-1/icone-512.png","./assets/v10-1/icone-maskable.svg"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('bdcj-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

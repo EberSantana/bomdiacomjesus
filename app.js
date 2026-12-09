@@ -406,6 +406,8 @@ onb.addEventListener('cancel',()=>{S.onb=1;save()});
 $('#show-onb').addEventListener('click',openOnb);
 if(!S.onb){if(Object.keys(S.read).length||Object.keys(S.notes).length){S.onb=1;save()}else setTimeout(openOnb,500)}
 
+{const q=$('#q'),mq=matchMedia('(max-width:400px)'),f=()=>{q.placeholder=mq.matches?'Buscar livro ou tema':'Buscar livro, personagem ou tema'};f();mq.addEventListener&&mq.addEventListener('change',f)}
+
 /* Versículo do dia: cartão na tela inicial e aviso ao abrir (uma vez por dia, depois da boas-vindas) */
 {
 const VD=window.VERSOS||[];
